@@ -342,12 +342,6 @@
       color: rgba(255, 252, 245, 0.62);
     }
 
-    .card-btn-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .another-btn {
       display: inline-flex;
       align-items: center;
@@ -707,11 +701,20 @@
       "Matcha just gave you a 10/10 review: wonderful human, great taste, unstoppable future."
     ];
 
+    // Non-repeating Chinese encouragement lines for the Wain / wine table
     const WINE_NOTES = [
-      "你有故事，我有酒——toast to plot twists, bold leaps, and nights that end in laughter!",
-      "Clink! Here is to celebrating how far you have come and all the joy coming next.",
-      "Raise a glass to your courage—the best stories always start with a fresh pour.",
-      "Good wine, good company, and a future full of reasons to smile. Cheers!"
+      "慢慢来，你已经很棒了。",
+      "稳住节奏，下一球也能接住！",
+      "深呼吸，抹茶陪你一起赢。",
+      "不急不躁，享受这一刻。",
+      "今天的你也闪闪发光。",
+      "先接住眼前这一球就好。",
+      "累了就歇一会，不用硬撑。",
+      "手感在慢慢回来，加油！",
+      "轻一点、准一点，你做得到。",
+      "把烦恼留在场外，只看这颗球。",
+      "每一次挥拍都是进步。",
+      "风向很好，信任自己的判断。"
     ];
 
     const PICKLEBALL_NOTES = [
@@ -733,6 +736,7 @@
     let wineDeck = [];
     let pickleballDeck = [];
     let currentNoteText = '';
+    let lastWineNote = '';
 
     function getTodayKey() {
       const now = new Date();
@@ -1087,16 +1091,59 @@
       { m: null }
     ];
 
+    // Upbeat, sunny major-key melody (migraine-safe soft triangle chimes)
+    const SUNNY_BOUNCE_SONG = [
+      { m: 523.25, b: 261.63 },
+      { m: 659.25 },
+      { m: 783.99, h: 392.00 },
+      { m: 1046.50 },
+      { m: 880.00, b: 440.00 },
+      { m: 783.99 },
+      { m: 880.00, h: 329.63 },
+      { m: 1046.50 },
+      { m: 783.99, b: 392.00 },
+      { m: 659.25 },
+      { m: 783.99, h: 293.66 },
+      { m: 587.33 },
+      { m: 659.25, b: 261.63 },
+      { m: 783.99 },
+      { m: 659.25, h: 329.63 },
+      { m: null },
+      { m: 783.99, b: 392.00 },
+      { m: 880.00 },
+      { m: 1046.50, h: 523.25 },
+      { m: 1174.66 },
+      { m: 1046.50, b: 349.23 },
+      { m: 880.00 },
+      { m: 783.99, h: 392.00 },
+      { m: 659.25 },
+      { m: 698.46, b: 293.66 },
+      { m: 783.99 },
+      { m: 880.00, h: 440.00 },
+      { m: 783.99 },
+      { m: 659.25, b: 261.63 },
+      { m: 783.99 },
+      { m: 1046.50, h: 392.00 },
+      { m: null }
+    ];
+
+    const SONGS = [
+      { id: 'sunny', name: 'Sunny Bounce', tempoMs: 280, notes: SUNNY_BOUNCE_SONG },
+      { id: 'lullaby', name: 'Soft Meadow', tempoMs: 360, notes: HAPPY_SONG }
+    ];
+    let currentSongIdx = 0;
+
     function startChimes() {
       stopChimes();
+      const song = SONGS[currentSongIdx] || SONGS[0];
       chimeTimer = setInterval(() => {
         if (!soundOn || document.hidden) return;
-        const step = HAPPY_SONG[lullabyStep % HAPPY_SONG.length];
+        const step = song.notes[lullabyStep % song.notes.length];
         lullabyStep++;
-        if (step.m) playSongNote(step.m, 0.56, 0.017, false);
-        if (step.b) playSongNote(step.b, 1.05, 0.013, true);
-        if (step.h) playSongNote(step.h, 0.72, 0.009, true);
-      }, 360);
+        if (step.m) playSongNote(step.m, 0.44, 0.017, false);
+        if (step.b) playSongNote(step.b, 0.85, 0.012, true);
+        if (step.h) playSongNote(step.h, 0.58, 0.008, true);
+      }, song.tempoMs);
     }
 
     function stopChimes() {
@@ -1105,6 +1152,24 @@
         chimeTimer = null;
       }
     }
+
+    function syncSoundButtonUI() {
+      soundOffIcon.style.display = soundOn ? 'none' : 'block';
+      soundOnIcon.style.display = soundOn ? 'block' : 'none';
+      soundBtn.title = soundOn ? 'Sound on' : 'Sound off';
+    }
+
+    // Browsers block unmuted autoplay until a gesture; start Matcha's music on the first tap/key
+    function unlockAutoplayMusic() {
+      if (soundOn && audioCtx && audioCtx.state === 'running' && chimeTimer) return;
+      soundOn = true;
+      syncSoundButtonUI();
+      initAudio();
+      startChimes();
+    }
+
+    document.addEventListener('pointerdown', unlockAutoplayMusic, { once: true, passive: true });
+    document.addEventListener('keydown', unlockAutoplayMusic, { once: true, passive: true });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -1195,8 +1260,6 @@
     let smokeSpawnTimer = 0;
     let autoShootingStarTimer = 8;
     let holidaySparkleTimer = 1.5;
-    let screenShakeTimer = 0;
-    let screenShakeMag = 0;
     let lastSkyTapTime = 0;
 
     const stars = Array.from({ length: 75 }, () => ({
@@ -1485,7 +1548,7 @@
       }
       matcha.nextCosplaySwap = 30 + Math.random() * 16;
       matcha.earPerk = 1.0;
-      spawnSkyBurst(matcha.x, matcha.y + matcha.hopY - 38 * matcha.scale, 16);
+      spawnSkyBurst(matcha.x, matcha.y + matcha.hopY - 38 * matcha.scale, 14);
       if (fromUser) {
         triggerMatchaHappy(1200);
         triggerMatchaMeow(COSPLAY_LABELS[matcha.cosplay] || 'mew~', 1.06);
@@ -1506,21 +1569,21 @@
 
       if (pick === 'BACKFLIP') {
         matcha.funnyTimer = 1.15;
-        matcha.hopVy = -410;
+        matcha.hopVy = -380;
         spawnMeowBubble(matcha.x, matcha.y - 84 * matcha.scale, 'backflip~!');
         playTone(783.99, 0.22, 0.022);
         setTimeout(() => playTone(1046.5, 0.3, 0.022), 110);
       } else if (pick === 'SUPER_POUNCE') {
         matcha.funnyTimer = 1.1;
-        matcha.hopVy = -260;
+        matcha.hopVy = -240;
         matcha.facing = matcha.x > canvasW * 0.5 ? -1 : 1;
         spawnMeowBubble(matcha.x, matcha.y - 80 * matcha.scale, 'super pounce~!');
         playTone(659.25, 0.2, 0.022);
         setTimeout(() => playTone(987.77, 0.28, 0.02), 90);
       } else if (pick === 'GONG_XI') {
         matcha.funnyTimer = 2.4;
-        matcha.hopVy = -190;
-        spawnSkyBurst(matcha.x, matcha.y - 52 * matcha.scale, 18);
+        matcha.hopVy = -180;
+        spawnSkyBurst(matcha.x, matcha.y - 52 * matcha.scale, 14);
         spawnMeowBubble(matcha.x, matcha.y - 86 * matcha.scale, '恭喜发财~');
         playSongNote(523.25, 0.35, 0.022, false);
         setTimeout(() => playSongNote(659.25, 0.35, 0.022, false), 110);
@@ -1540,10 +1603,20 @@
       }
     }
 
+    function nextWineEncouragement() {
+      if (wineDeck.length === 0) {
+        wineDeck = createShuffledDeck(WINE_NOTES, lastWineNote);
+      }
+      const line = wineDeck.pop();
+      lastWineNote = line;
+      return line;
+    }
+
     function triggerWineCheers() {
       const tb = getTablePos();
-      spawnSkyBurst(tb.x, tb.y - 44 * tb.s, 14);
-      spawnMeowBubble(tb.x, tb.y - 62 * tb.s, '你有故事，我有酒');
+      const line = nextWineEncouragement();
+      spawnSkyBurst(tb.x, tb.y - 44 * tb.s, 10);
+      spawnMeowBubble(tb.x, tb.y - 62 * tb.s, line);
       playTone(1046.5, 0.25, 0.02);
       setTimeout(() => playTone(1318.5, 0.4, 0.018), 90);
 
@@ -1552,14 +1625,11 @@
       matcha.stateTimer = 5.0;
       matcha.earPerk = 1.0;
 
-      if (wineDeck.length === 0) {
-        wineDeck = createShuffledDeck(WINE_NOTES, currentNoteText);
-      }
-      setNoteDisplay('你有故事，我有酒', wineDeck.pop(), false);
+      setNoteDisplay('Wain · 中文鼓励', line, false);
     }
 
     // =========================================================================
-    // 8. INTERACTIVE PICKLEBALL RALLY MINI-GAME
+    // 8. INTERACTIVE PICKLEBALL RALLY MINI-GAME (LOW-MIGRAINE)
     // =========================================================================
     function startPickleballGame() {
       rallyGame.active = true;
@@ -1585,10 +1655,10 @@
 
       ball.x = matcha.x + matcha.facing * 24 * matcha.scale;
       ball.y = groundY - 38 * matcha.scale;
-      ball.vx = (Math.random() < 0.5 ? -1 : 1) * 145;
-      ball.vy = -590;
-      matcha.hopVy = -215;
-      spawnSkyBurst(ball.x, ball.y, 14);
+      ball.vx = (Math.random() < 0.5 ? -1 : 1) * 125;
+      ball.vy = -500;
+      matcha.hopVy = -180;
+      spawnSkyBurst(ball.x, ball.y, 10);
       triggerMatchaMeow('serve~!', 1.1);
     }
 
@@ -1602,14 +1672,14 @@
         rallyScoreEl.textContent = `Rally: ${rallyGame.score}`;
         rallyHintEl.textContent = 'Matcha is chasing it!';
 
-        const targetX = canvasW * (0.14 + Math.random() * 0.72);
-        ball.vx = (targetX - ball.x) * 1.75;
-        ball.vy = -560 - Math.min(130, rallyGame.score * 14);
-        spawnSkyBurst(ball.x, ball.y, 14);
-        playTone(783.99 + Math.min(260, rallyGame.score * 22), 0.22, 0.024);
+        const targetX = canvasW * (0.16 + Math.random() * 0.68);
+        ball.vx = (targetX - ball.x) * 1.45;
+        ball.vy = -490 - Math.min(75, rallyGame.score * 6);
+        spawnSkyBurst(ball.x, ball.y, 9);
+        playTone(783.99 + Math.min(180, rallyGame.score * 14), 0.22, 0.02);
 
-        if (rallyGame.score % 3 === 0) {
-          spawnMeowBubble(ball.x, ball.y - 26, `combo ${rallyGame.score}!`);
+        if (rallyGame.score % 5 === 0) {
+          spawnMeowBubble(ball.x, ball.y - 26, `nice ${rallyGame.score}!`);
         }
       }
     }
@@ -2042,7 +2112,7 @@
         const wy = tb.y - 68 * tb.s + wBob;
         ctx.save();
         ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-        const wLabel = '故事 · 酒';
+        const wLabel = 'WAIN · 中文';
         const wtw = ctx.measureText(wLabel).width;
         ctx.fillStyle = 'rgba(20, 30, 50, 0.62)';
         ctx.strokeStyle = 'rgba(255, 236, 178, 0.55)';
@@ -2116,10 +2186,10 @@
       if (rallyGame.active && rallyGame.trail.length > 1) {
         for (let i = 0; i < rallyGame.trail.length; i++) {
           const pt = rallyGame.trail[i];
-          const a = ((i + 1) / rallyGame.trail.length) * 0.45;
+          const a = ((i + 1) / rallyGame.trail.length) * 0.26;
           ctx.fillStyle = `rgba(255, 234, 140, ${a.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, ball.r * ((i + 1) / rallyGame.trail.length) * 0.85, 0, Math.PI * 2);
+          ctx.arc(pt.x, pt.y, ball.r * ((i + 1) / rallyGame.trail.length) * 0.72, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -2135,9 +2205,9 @@
       ctx.translate(ball.x, ball.y);
 
       if (rallyGame.active && rallyGame.turn === 'PLAYER') {
-        const pulse = 5 + Math.sin(performance.now() * 0.014) * 3;
-        ctx.strokeStyle = 'rgba(255, 240, 165, 0.92)';
-        ctx.lineWidth = 2.4;
+        const pulse = 4 + Math.sin(performance.now() * 0.006) * 2;
+        ctx.strokeStyle = 'rgba(255, 240, 165, 0.78)';
+        ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(0, 0, ball.r + pulse, 0, Math.PI * 2);
         ctx.stroke();
@@ -3009,7 +3079,7 @@
         holidaySparkleTimer -= dt;
         if (holidaySparkleTimer <= 0) {
           holidaySparkleTimer = 1.4 + Math.random() * 1.4;
-          spawnSkyBurst(canvasW * (0.15 + Math.random() * 0.7), canvasH * (0.14 + Math.random() * 0.24), 10);
+          spawnSkyBurst(canvasW * (0.15 + Math.random() * 0.7), canvasH * (0.14 + Math.random() * 0.24), 8);
         }
       }
 
@@ -3180,7 +3250,7 @@
       ferrisAngle += 0.11 * dt;
 
       if (rallyGame.active) {
-        const gravity = 740;
+        const gravity = 620;
         ball.x += ball.vx * dt;
         ball.y += ball.vy * dt;
         ball.vy += gravity * dt;
@@ -3198,7 +3268,7 @@
         }
 
         rallyGame.trail.push({ x: ball.x, y: ball.y });
-        if (rallyGame.trail.length > 10) rallyGame.trail.shift();
+        if (rallyGame.trail.length > 6) rallyGame.trail.shift();
         if (rallyGame.swingFX) {
           rallyGame.swingFX.life -= dt;
           rallyGame.swingFX.rot += 5.5 * dt;
@@ -3209,17 +3279,17 @@
           const dx = ball.x - matcha.x;
           if (Math.abs(dx) > 6) {
             matcha.facing = dx >= 0 ? 1 : -1;
-            matcha.x += Math.sign(dx) * Math.min(Math.abs(dx), 360 * dt);
-            matcha.walkPhase += 18 * dt;
+            matcha.x += Math.sign(dx) * Math.min(Math.abs(dx), 310 * dt);
+            matcha.walkPhase += 16 * dt;
           }
           if (ball.vy > 0 && ball.y >= groundY - 72 * matcha.scale && Math.abs(ball.x - matcha.x) < 62 * matcha.scale) {
             rallyGame.turn = 'PLAYER';
-            matcha.hopVy = -230;
-            const aimX = canvasW * (0.16 + Math.random() * 0.68);
-            ball.vx = (aimX - ball.x) * 1.8;
-            ball.vy = -575 - Math.min(135, rallyGame.score * 14);
-            spawnSkyBurst(ball.x, ball.y, 12);
-            playTone(698.46, 0.2, 0.022);
+            matcha.hopVy = -195;
+            const aimX = canvasW * (0.18 + Math.random() * 0.64);
+            ball.vx = (aimX - ball.x) * 1.45;
+            ball.vy = -500 - Math.min(75, rallyGame.score * 6);
+            spawnSkyBurst(ball.x, ball.y, 8);
+            playTone(698.46, 0.2, 0.02);
             rallyHintEl.textContent = 'Tap the ball to hit back!';
           }
         }
@@ -3336,11 +3406,11 @@
           if (matcha.x < 48) {
             matcha.x = 48;
             matcha.facing = 1;
-            spawnSkyBurst(matcha.x, groundY + 4, 10);
+            spawnSkyBurst(matcha.x, groundY + 4, 8);
           } else if (matcha.x > canvasW - 48) {
             matcha.x = canvasW - 48;
             matcha.facing = -1;
-            spawnSkyBurst(matcha.x, groundY + 4, 10);
+            spawnSkyBurst(matcha.x, groundY + 4, 8);
           }
         } else if (matcha.funnyType === 'HEART_SPIN') {
           matcha.trickRingProgress = Math.min(1, matcha.trickRingProgress + dt * 0.85);
@@ -3404,11 +3474,11 @@
           matcha.x = Math.max(46, Math.min(canvasW - 46, matcha.x + matcha.facing * 52 * dt));
         } else if (matcha.funnyType === 'WIGGLE' && matcha.funnyTimer <= 0.15 && matcha.hopY === 0) {
           matcha.hopVy = -245;
-          spawnSkyBurst(matcha.x, groundY + 4, 10);
+          spawnSkyBurst(matcha.x, groundY + 4, 8);
         }
         if (matcha.funnyTimer <= 0) {
           if (matcha.funnyType === 'BACKFLIP' || matcha.funnyType === 'SUPER_POUNCE' || matcha.funnyType === 'KNOCK_KNOCK' || matcha.funnyType === 'GONG_XI') {
-            spawnSkyBurst(matcha.x, groundY + 2, 14);
+            spawnSkyBurst(matcha.x, groundY + 2, 10);
           }
           matcha.scale = Math.max(1.02, Math.min(1.24, canvasW / 370));
           matcha.funnyType = null;
@@ -3507,7 +3577,7 @@
           matcha.facing = dir;
           matcha.hopVy = -140;
           matcha.rallyCount--;
-          spawnSkyBurst(ball.x, ball.y, 10);
+          spawnSkyBurst(ball.x, ball.y, 8);
           playTone(698.46, 0.18, 0.02);
 
           if (matcha.rallyCount <= 0) {
@@ -3553,13 +3623,10 @@
 
       if (rallyGame.active) {
         handlePlayerVolley(px, py);
-        if (rallyGame.score > 0 && rallyGame.score % 5 === 0) {
-          screenShakeTimer = 0.24;
-          screenShakeMag = 7;
-          spawnSkyBurst(ball.x, ball.y, 24);
-          spawnMeowBubble(ball.x, ball.y - 34, 'GOLDEN SMASH~!');
-          playSongNote(1046.5, 0.35, 0.025, false);
-          setTimeout(() => playSongNote(1318.5, 0.45, 0.025, false), 90);
+        if (rallyGame.score > 0 && rallyGame.score % 10 === 0) {
+          spawnSkyBurst(ball.x, ball.y, 12);
+          spawnMeowBubble(ball.x, ball.y - 34, 'steady rally~!');
+          playSongNote(1046.5, 0.35, 0.02, false);
         }
         return;
       }
@@ -3599,7 +3666,7 @@
         matcha.rallyCount = 3;
         matcha.paddleTimer = 4.2;
         matcha.stateTimer = 5.5;
-        spawnSkyBurst(ball.x, ball.y, 12);
+        spawnSkyBurst(ball.x, ball.y, 10);
         triggerMatchaMeow('volley~!', 1.08);
         playTone(783.99, 0.22, 0.02);
         return;
@@ -3610,14 +3677,11 @@
         const isDoubleTap = nowTap - lastSkyTapTime < 340;
         lastSkyTapTime = nowTap;
 
-        spawnSkyBurst(px, py, isDoubleTap ? 28 : 10);
+        spawnSkyBurst(px, py, isDoubleTap ? 14 : 8);
         if (isDoubleTap) {
-          screenShakeTimer = 0.16;
-          screenShakeMag = 4.5;
-          spawnSkyBurst(Math.min(canvasW - 40, px + 46), Math.max(60, py - 24), 22);
+          spawnSkyBurst(Math.min(canvasW - 40, px + 46), Math.max(60, py - 24), 10);
           spawnMeowBubble(px, py - 18, 'wooosh~!');
           playSongNote(783.99, 0.28, 0.02, false);
-          setTimeout(() => playSongNote(1046.5, 0.36, 0.02, false), 90);
         }
         if (getActivePhase() === 'night') {
           spawnShootingStar(px, py);
@@ -3726,7 +3790,7 @@
       } else {
         triggerMatchaHappy(1600);
         triggerMatchaMeow('meeeeow~', 1.08);
-        spawnSkyBurst(matcha.x, matcha.y - 54 * matcha.scale, 14);
+        spawnSkyBurst(matcha.x, matcha.y - 54 * matcha.scale, 12);
       }
 
       setTimeout(() => {
@@ -3755,18 +3819,19 @@
 
     soundBtn.addEventListener('click', () => {
       hideTapHint();
-      soundOn = !soundOn;
-      soundOffIcon.style.display = soundOn ? 'none' : 'block';
-      soundOnIcon.style.display = soundOn ? 'block' : 'none';
-      soundBtn.title = soundOn ? 'Sound on' : 'Sound off';
-
-      if (soundOn) {
+      if (!soundOn) {
+        soundOn = true;
+        syncSoundButtonUI();
         initAudio();
         startChimes();
-        triggerMatchaMeow('meeeeow~', 1.0);
-      } else {
-        stopChimes();
+        triggerMatchaMeow(`${SONGS[currentSongIdx].name}~`, 1.08);
+        return;
       }
+      // If already on, cycle to the next cheerful song; long-press/double-click or mute via visibility
+      currentSongIdx = (currentSongIdx + 1) % SONGS.length;
+      lullabyStep = 0;
+      startChimes();
+      triggerMatchaMeow(`${SONGS[currentSongIdx].name}~`, 1.12);
     });
 
     farewellBtn.addEventListener('click', () => {
@@ -3803,13 +3868,6 @@
       updateMatchaAndBall(dt);
 
       ctx.save();
-      if (screenShakeTimer > 0) {
-        screenShakeTimer = Math.max(0, screenShakeTimer - dt);
-        const sx = (Math.random() - 0.5) * 2 * screenShakeMag;
-        const sy = (Math.random() - 0.5) * 2 * screenShakeMag;
-        ctx.translate(sx, sy);
-      }
-
       ctx.clearRect(-16, -16, canvasW + 32, canvasH + 32);
       drawSky(t, phase);
       drawVillageAndMeadow(t, phase);
@@ -3834,6 +3892,15 @@
 
       updatePhaseUI();
       resizeCanvas();
+      syncSoundButtonUI();
+
+      // Best-effort autoplay attempt (succeeds if browser allows, otherwise unlocks on first tap)
+      initAudio();
+      if (audioCtx && audioCtx.state === 'running') {
+        soundOn = true;
+        syncSoundButtonUI();
+        startChimes();
+      }
 
       setInterval(() => {
         if (skyMode === 'live') updatePhaseUI();
