@@ -74,6 +74,7 @@
       font-weight: 600;
       letter-spacing: 0.01em;
       cursor: pointer;
+      pointer-events: auto;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 6px 18px rgba(7, 14, 22, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -340,32 +341,35 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(9, 16, 24, 0.68);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 16, 30, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 40;
+      z-index: 9999;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
     }
 
     .modal-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
     .modal-card {
-      width: min(92vw, 430px);
-      padding: 24px 22px 20px;
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(30, 47, 58, 0.96), rgba(18, 30, 39, 0.98));
-      border: 1px solid rgba(255, 236, 179, 0.3);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+      width: min(92vw, 400px);
+      padding: 28px 24px 24px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(26, 38, 66, 0.96), rgba(18, 26, 46, 0.98));
+      border: 1px solid rgba(255, 242, 214, 0.24);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48);
       transform: translateY(10px) scale(0.98);
-      transition: transform 0.25s ease;
+      transition: transform 0.3s ease;
     }
 
     .modal-backdrop.open .modal-card {
@@ -374,26 +378,91 @@
 
     .modal-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #FFE49E;
-      margin-bottom: 10px;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFDF8;
+      margin-bottom: 16px;
     }
 
     .modal-body {
-      font-size: 13.5px;
+      font-size: 14.5px;
       line-height: 1.65;
-      color: rgba(255, 251, 242, 0.9);
+      color: rgba(255, 250, 240, 0.88);
     }
 
     .modal-body p + p {
-      margin-top: 10px;
+      margin-top: 14px;
     }
 
     .modal-footer {
-      margin-top: 18px;
+      margin-top: 22px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: stretch;
+      gap: 8px;
+    }
+
+    .farewell-close {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFDF8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .farewell-close:active {
+      transform: scale(0.98);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .letter-prompt-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 236, 179, 0.22);
+    }
+
+    .letter-prompt-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F2C97D;
+      margin-bottom: 6px;
+    }
+
+    .letter-textarea {
+      width: 100%;
+      min-height: 74px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 250, 238, 0.18);
+      background: rgba(12, 22, 30, 0.55);
+      color: #FFFDF7;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.4;
+      padding: 9px 11px;
+      outline: none;
+    }
+
+    .letter-textarea::placeholder {
+      color: rgba(255, 250, 238, 0.45);
+    }
+
+    .letter-status {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #FFE49E;
+      min-height: 16px;
     }
 
     @media (max-width: 560px) {
@@ -480,14 +549,16 @@
   <!-- Farewell Wishes Modal -->
   <div id="farewellModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farewellHeading">
     <div class="modal-card">
+      <div class="farewell-date" style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F6D379;margin-bottom:10px;">31 December 2026</div>
       <h2 id="farewellHeading" class="modal-title">Wishing You a Gentle 2027</h2>
       <div class="modal-body">
-        <p>Wherever this next chapter takes you, may your mornings be unhurried, your laughter easy, and your courage quietly rewarded.</p>
-        <p>Whenever a day feels loud or heavy, you can always drop by this little winter meadow—toss Matcha a bone, draw a warm 故事 · 酒 card, or send a sky lantern drifting into 2027.</p>
-        <p>Matcha rates your future 10/10. Keep shining at your own pace.</p>
+        <p>Walking away from something that no longer makes you happy takes real courage—especially without having every next step figured out yet.</p>
+        <p>You do not need to rush. Take time to rest, breathe, enjoy slow mornings, and let good things find you at their own pace. Even in small everyday moments, your calm presence made workdays brighter.</p>
+        <p>Whenever a day feels heavy or quiet, Matcha will be waiting right here to keep you company.</p>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:#F6D379;margin-top:18px;">— You are the best</p>
       </div>
       <div class="modal-footer">
-        <button id="closeFarewellBtn" class="send-btn" type="button">Close</button>
+        <button id="closeFarewellBtn" class="farewell-close" type="button">Back to Matcha</button>
       </div>
     </div>
   </div>
@@ -614,7 +685,7 @@
     }
 
     // =========================================================================
-    // 3. AUDIO ENGINE: POLYPHONIC COZY MUSIC + COOL DEEPENED HUSKY VOICE
+    // 3. AUDIO ENGINE: POLYPHONIC COZY MUSIC + CLEAN, OBVIOUS REAL DOG VOICE
     // =========================================================================
     let audioCtx = null;
     let soundEnabled = false;
@@ -629,14 +700,6 @@
     // and the live site will automatically use it first!
     let realHuskyReady = false;
     const realHuskyAudio = new Audio('./husky.mp3');
-    realHuskyAudio.preload = 'auto';
-    realHuskyAudio.volume = 0.85;
-    realHuskyAudio.addEventListener('canplaythrough', () => {
-      realHuskyReady = true;
-    }, { once: true });
-    realHuskyAudio.addEventListener('error', () => {
-      realHuskyReady = false;
-    });
 
     // Studio-clean, friendly dog clips deepened into a cool adult husky register
     const STUDIO_DOG_CLIPS = {
@@ -828,6 +891,37 @@
       } catch (e) {}
     }
 
+    function playFallbackHuskyVoice(clipKey) {
+      ensureAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const lpf = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+        const isHowl = clipKey === 'doubleBark';
+        const dur = isHowl ? 0.52 : 0.22;
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(isHowl ? 210 : 195, now);
+        osc.frequency.exponentialRampToValueAtTime(isHowl ? 290 : 240, now + dur * 0.35);
+        osc.frequency.exponentialRampToValueAtTime(145, now + dur);
+
+        lpf.type = 'lowpass';
+        lpf.frequency.setValueAtTime(680, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(lpf);
+        lpf.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      } catch (e) {}
+    }
+
     function playStudioDogClip(clipKey) {
       const entry = STUDIO_DOG_CLIPS[clipKey] || STUDIO_DOG_CLIPS.bark;
       const audioEl = entry.audio;
@@ -1016,11 +1110,42 @@
     const rally = {
       active: false,
       score: 0,
+      best: 0,
+      turn: 'husky',
       ballX: 0,
       ballY: 0,
       vx: 110,
-      vy: -340
+      vy: -340,
+      isSmash: false,
+      trail: [],
+      bonuses: [],
+      bonusTimer: 1.2,
+      popups: [],
+      swingFX: null,
+      huskyPaddleSwing: 0,
+      spinActive: false,
+      spinProgress: 0,
+      airSpin: 0,
+      autoVisor: false
     };
+
+    function updateRallyHud() {
+      rallyScoreEl.textContent = rally.best > 0
+        ? `Rally: ${rally.score} · Best: ${rally.best}`
+        : `Rally: ${rally.score}`;
+    }
+
+    function spawnRallyBonus() {
+      if (rally.bonuses.length >= 2) return;
+      const isTreat = Math.random() < 0.4;
+      rally.bonuses.push({
+        x: Math.max(70, Math.min(canvasW - 70, canvasW * (0.2 + Math.random() * 0.6))),
+        y: Math.max(95, groundY - (125 + Math.random() * 95)),
+        type: isTreat ? 'treat' : 'star',
+        pts: isTreat ? 3 : 2,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
 
     const COSPLAYS = [
       { id: 'none', bubble: 'HANDSOME!' },
@@ -1051,7 +1176,14 @@
       trickAngle: 0,
       trickScaleY: 1,
       trickPawLift: 0,
-      zoomOriginX: canvasW * 0.5
+      zoomOriginX: canvasW * 0.5,
+      dragging: false,
+      dragOffsetX: 0,
+      dragOffsetY: 0,
+      dragTilt: 0,
+      dragStretchY: 1,
+      lastPointerX: 0,
+      dragPointerVx: 0
     };
 
     function showThoughtBubble(text) {
@@ -1096,16 +1228,6 @@
       const isNarrow = canvasW < 600;
       const baseX = isNarrow ? canvasW * 0.80 : Math.min(canvasW - 64, canvasW * 0.85);
       return { x: baseX + px, y: groundY + 15 };
-    }
-
-    function getJarPos() {
-      const tb = getTablePos();
-      return { x: tb.x + Math.min(92, Math.max(68, canvasW * 0.08)), y: groundY + 18 };
-    }
-
-    function getPaddlePos() {
-      const px = parallax.x * 16;
-      return { x: Math.min(canvasW - 64, canvasW * 0.85) + px, y: groundY + 15 };
     }
 
     function launchLantern(x, y, silentNote = false) {
@@ -1824,6 +1946,15 @@
       ctx.translate(0, husky.hopY);
       ctx.scale(husky.facing, 1);
 
+      // Realistic drag tilt & lift stretch (looks like you're holding/pulling him)
+      if (husky.dragging) {
+        const localTilt = husky.dragTilt * husky.facing;
+        ctx.translate(0, -28);
+        ctx.rotate(localTilt);
+        ctx.scale(2 - husky.dragStretchY, husky.dragStretchY);
+        ctx.translate(0, 28);
+      }
+
       // Special trick glowing ring / motion aura
       if (husky.trick) {
         const auraColor = husky.trick === 'backflip'
@@ -1842,9 +1973,10 @@
       }
 
       // Special trick rotation / squash transform around husky torso center
-      if (husky.trickAngle !== 0 || husky.trickScaleY !== 1) {
+      const activeAngle = husky.trickAngle + (rally.active ? rally.airSpin : 0);
+      if (activeAngle !== 0 || husky.trickScaleY !== 1) {
         ctx.translate(0, -24);
-        ctx.rotate(husky.trickAngle);
+        ctx.rotate(activeAngle);
         ctx.scale(1, husky.trickScaleY);
         ctx.translate(0, 24);
       }
@@ -1922,6 +2054,28 @@
       ctx.roundRect(-20 - stride * 0.5, -14, 8.8, 15.5, 4.2);
       ctx.roundRect(7 - stride * 0.45 + pawLift * 8, -14 - pawLift * 13, 8.8, 15.5, 4.2);
       ctx.fill();
+
+      // Mini Jade Pickleball Paddle in Matcha's paw during Rally or Pickleball cosplay
+      if (rally.active || husky.cosplay === 'pickleball') {
+        ctx.save();
+        ctx.translate(21, -16 + breathe);
+        const swingRot = rally.huskyPaddleSwing > 0
+          ? -Math.sin(rally.huskyPaddleSwing * Math.PI) * 1.25
+          : Math.sin(t * 2.6) * 0.08;
+        ctx.rotate(-0.35 + swingRot);
+        ctx.fillStyle = '#2B221E';
+        ctx.beginPath();
+        ctx.roundRect(-2, -2, 4, 9, 1.5);
+        ctx.fill();
+        ctx.fillStyle = '#66BA88';
+        ctx.strokeStyle = '#FFE28A';
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.roundRect(-8, -17, 16, 17, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
 
       // 6. Collar / Bandana / Scarf / Bat-Emblem
       if (husky.cosplay === 'batman') {
@@ -2240,6 +2394,126 @@
       }
     }
 
+    function drawRallyExtras(t) {
+      if (!rally.active) return;
+
+      // 1. Floating Sky Bonus Targets (Stars & Golden Biscuits)
+      rally.bonuses.forEach((b) => {
+        const bobY = b.y + Math.sin(t * 2.6 + b.phase) * 6;
+        ctx.save();
+        const halo = ctx.createRadialGradient(b.x, bobY, 2, b.x, bobY, 22);
+        halo.addColorStop(0, b.type === 'treat' ? 'rgba(255, 214, 130, 0.48)' : 'rgba(255, 238, 150, 0.52)');
+        halo.addColorStop(1, 'rgba(255, 226, 138, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(b.x, bobY, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (b.type === 'treat') {
+          drawGoldenBone(b.x, bobY, Math.sin(t * 2 + b.phase) * 0.25);
+        } else {
+          ctx.save();
+          ctx.translate(b.x, bobY);
+          ctx.rotate(Math.sin(t * 1.8 + b.phase) * 0.2);
+          const r = 10;
+          ctx.fillStyle = '#FFE484';
+          ctx.strokeStyle = '#D49B2A';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // 2. Golden Comet Trail behind the pickleball
+      for (let i = 0; i < rally.trail.length; i++) {
+        const pt = rally.trail[i];
+        const frac = (i + 1) / rally.trail.length;
+        ctx.fillStyle = rally.isSmash
+          ? `rgba(255, 200, 92, ${(frac * 0.42).toFixed(3)})`
+          : `rgba(255, 234, 150, ${(frac * 0.26).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 9 * frac, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Ball ground shadow + Perforated Pickleball
+      const lift = Math.max(0, groundY + 10 - rally.ballY);
+      const sScale = Math.max(0.28, 1 - lift / 280);
+      ctx.fillStyle = 'rgba(10, 20, 22, 0.24)';
+      ctx.beginPath();
+      ctx.ellipse(rally.ballX, groundY + 12, 11 * sScale, 3.8 * sScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (rally.turn === 'player') {
+        const pulse = 4 + Math.sin(t * 7) * 2.2;
+        ctx.strokeStyle = 'rgba(255, 236, 160, 0.72)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(rally.ballX, rally.ballY, 10 + pulse, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = rally.isSmash ? '#FFD166' : '#FFE270';
+      ctx.strokeStyle = '#C99E2C';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(rally.ballX, rally.ballY, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(155, 116, 24, 0.55)';
+      [[-3, -2], [3, -2], [0, 3]].forEach(([hx, hy]) => {
+        ctx.beginPath();
+        ctx.arc(rally.ballX + hx, rally.ballY + hy, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 4. Player Paddle Swing FX
+      if (rally.swingFX && rally.swingFX.life > 0) {
+        const fx = rally.swingFX;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, fx.life * 3.6);
+        ctx.translate(fx.x, fx.y);
+        ctx.rotate(fx.rot);
+        ctx.fillStyle = '#68BC89';
+        ctx.strokeStyle = '#FFE28A';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(-12, -22, 24, 25, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#2B221E';
+        ctx.beginPath();
+        ctx.roundRect(-3, 3, 6, 12, 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Floating Bonus Score Popups
+      rally.popups.forEach((p) => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
+        ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#FFE49E';
+        ctx.strokeStyle = 'rgba(16, 28, 38, 0.85)';
+        ctx.lineWidth = 3;
+        ctx.textAlign = 'center';
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+    }
+
     // =========================================================================
     // 9. MAIN ANIMATION LOOP
     // =========================================================================
@@ -2255,8 +2529,8 @@
       parallax.x += (parallax.targetX - parallax.x) * Math.min(1, dt * 4);
       parallax.y += (parallax.targetY - parallax.y) * Math.min(1, dt * 4);
 
-      // Update active special trick animation
-      if (husky.trick) {
+      // Update active special trick animation (paused while dragging)
+      if (husky.trick && !husky.dragging) {
         husky.trickTimer += dt;
         const p = Math.min(1, husky.trickTimer / husky.trickDuration);
 
@@ -2294,26 +2568,39 @@
 
       // Update Husky movement, hop physics, & thought bubble
       if (rally.active) {
-        husky.targetX = Math.max(58, Math.min(canvasW - 58, rally.ballX));
+        const leadX = rally.turn === 'husky' ? rally.ballX + rally.vx * 0.16 : rally.ballX;
+        husky.targetX = Math.max(58, Math.min(canvasW - 58, leadX));
       }
 
-      if (husky.trick !== 'zoomies') {
-        const dx = husky.targetX - husky.x;
-        if (Math.abs(dx) > 2.5) {
-          const speed = rally.active || treat.active ? 260 : 145;
-          const step = Math.sign(dx) * Math.min(Math.abs(dx), speed * dt);
-          husky.x += step;
-          husky.facing = dx > 0 ? 1 : -1;
-          husky.walkPhase += dt * 13;
+      if (husky.dragging) {
+        const targetTilt = Math.max(-0.36, Math.min(0.36, -husky.dragPointerVx * 0.00048));
+        husky.dragTilt += (targetTilt - husky.dragTilt) * Math.min(1, dt * 16);
+        husky.dragStretchY += (1.1 - husky.dragStretchY) * Math.min(1, dt * 14);
+        husky.walkPhase += dt * 18;
+      } else {
+        husky.dragTilt += (0 - husky.dragTilt) * Math.min(1, dt * 12);
+        husky.dragStretchY += (1 - husky.dragStretchY) * Math.min(1, dt * 12);
+
+        if (husky.trick !== 'zoomies') {
+          const dx = husky.targetX - husky.x;
+          if (Math.abs(dx) > 2.5) {
+            const speed = rally.active ? 355 : (treat.active ? 260 : 145);
+            const step = Math.sign(dx) * Math.min(Math.abs(dx), speed * dt);
+            husky.x += step;
+            husky.facing = dx > 0 ? 1 : -1;
+            husky.walkPhase += dt * (rally.active ? 17 : 13);
+          }
         }
-      }
 
-      if (!husky.trick && (husky.hopY < 0 || husky.hopVy !== 0)) {
-        husky.hopVy += 860 * dt;
-        husky.hopY += husky.hopVy * dt;
-        if (husky.hopY >= 0) {
-          husky.hopY = 0;
-          husky.hopVy = 0;
+        if (!husky.trick && (husky.hopY < 0 || husky.hopVy !== 0)) {
+          husky.hopVy += 860 * dt;
+          husky.hopY += husky.hopVy * dt;
+          if (husky.hopY >= 0) {
+            husky.hopY = 0;
+            husky.hopVy = 0;
+            rally.spinActive = false;
+            rally.airSpin = 0;
+          }
         }
       }
 
@@ -2327,14 +2614,15 @@
         treat.y += treat.vy * dt;
         treat.rot += 5.5 * dt;
 
-        // Husky leaps when bone descends nearby
-        if (treat.vy > 0 && Math.abs(treat.x - husky.x) < 42 && treat.y > groundY - 95 && husky.hopY === 0 && !husky.trick) {
-          husky.hopVy = -275;
+        // Husky leaps up when the golden biscuit descends nearby
+        if (treat.vy > 0 && Math.abs(treat.x - husky.x) < 46 && treat.y > groundY - 105 && husky.hopY === 0 && !husky.trick && !husky.dragging) {
+          husky.hopVy = -285;
         }
 
-        if (Math.hypot(treat.x - husky.x, treat.y - (husky.y + husky.hopY - 40)) < 34 || treat.y >= groundY + 12) {
+        if (Math.hypot(treat.x - husky.x, treat.y - (husky.y + husky.hopY - 40)) < 36 || treat.y >= groundY + 12) {
           treat.active = false;
           husky.wagBoost = 2.4;
+          spawnTrickParticles(treat.x, treat.y, 'heart', 5);
           showThoughtBubble('CRUNCH~!');
           playHuskyVoice('talk');
           if (treatDeck.length === 0) treatDeck = shuffleDeck(TREAT_NOTES, currentNote);
@@ -2342,12 +2630,65 @@
         }
       }
 
-      // Update Migraine-Safe Zen Pickleball Rally
+      // Update Exciting Pickleball Rally (High-Jump Aerial Smashes + Floating Bonuses)
       if (rally.active) {
         rally.vy += 540 * dt;
         rally.ballX += rally.vx * dt;
         rally.ballY += rally.vy * dt;
 
+        rally.trail.push({ x: rally.ballX, y: rally.ballY });
+        if (rally.trail.length > 9) rally.trail.shift();
+
+        if (rally.huskyPaddleSwing > 0) {
+          rally.huskyPaddleSwing = Math.max(0, rally.huskyPaddleSwing - dt * 3.4);
+        }
+        if (rally.spinActive) {
+          rally.spinProgress = Math.min(1, rally.spinProgress + dt * 1.9);
+          rally.airSpin = -rally.spinProgress * Math.PI * 2;
+          if (rally.spinProgress >= 1) {
+            rally.spinActive = false;
+            rally.airSpin = 0;
+          }
+        }
+        if (rally.swingFX) {
+          rally.swingFX.life -= dt;
+          rally.swingFX.rot += 5.2 * dt;
+          if (rally.swingFX.life <= 0) rally.swingFX = null;
+        }
+        for (let i = rally.popups.length - 1; i >= 0; i--) {
+          rally.popups[i].y -= 32 * dt;
+          rally.popups[i].life -= dt * 1.1;
+          if (rally.popups[i].life <= 0) rally.popups.splice(i, 1);
+        }
+
+        // Spawn floating bonus stars & treats
+        rally.bonusTimer -= dt;
+        if (rally.bonusTimer <= 0) {
+          rally.bonusTimer = 3.2 + Math.random() * 1.6;
+          spawnRallyBonus();
+        }
+
+        // Check ball hitting floating bonus targets
+        for (let i = rally.bonuses.length - 1; i >= 0; i--) {
+          const b = rally.bonuses[i];
+          const bobY = b.y + Math.sin(t * 2.6 + b.phase) * 6;
+          if (Math.hypot(rally.ballX - b.x, rally.ballY - bobY) < 28) {
+            rally.score += b.pts;
+            rally.best = Math.max(rally.best, rally.score);
+            updateRallyHud();
+            spawnTrickParticles(b.x, bobY, b.type === 'treat' ? 'heart' : 'star', 8);
+            rally.popups.push({
+              x: b.x,
+              y: bobY - 8,
+              text: b.type === 'treat' ? `+${b.pts} TREAT!` : `+${b.pts} ★`,
+              life: 1
+            });
+            playChime(b.type === 'treat' ? 880 : 783.99, 0.35, 0.024);
+            rally.bonuses.splice(i, 1);
+          }
+        }
+
+        // Keep ball inside court walls & soft sky ceiling
         if (rally.ballX < 28) {
           rally.ballX = 28;
           rally.vx = Math.abs(rally.vx);
@@ -2355,20 +2696,69 @@
           rally.ballX = canvasW - 28;
           rally.vx = -Math.abs(rally.vx);
         }
+        if (rally.ballY < 54) {
+          rally.ballY = 54;
+          rally.vy = Math.abs(rally.vy) * 0.55;
+        }
 
-        // Husky gentle bounce-back return
-        if (rally.vy > 0 && rally.ballY >= groundY - 46 && Math.abs(rally.ballX - husky.x) < 62) {
-          rally.vy = -470;
-          rally.vx = (Math.random() - 0.5) * 180;
+        // Matcha High-Jump Launch: leap straight up into the sky if the incoming ball is high!
+        if (rally.turn === 'husky' && husky.hopY === 0 && rally.vy > -130 && rally.ballY < groundY - 88) {
+          const tJump = 0.3;
+          const predX = rally.ballX + rally.vx * tJump;
+          const predY = rally.ballY + rally.vy * tJump + 0.5 * 540 * tJump * tJump;
+          if (Math.abs(predX - husky.x) < 84 && predY < groundY - 72) {
+            const desiredHopY = (predY + 34) - husky.y;
+            husky.hopVy = Math.max(-680, Math.min(-290, (desiredHopY - 0.5 * 860 * tJump * tJump) / tJump));
+            husky.wagBoost = 2.2;
+            spawnTrickParticles(husky.x, husky.y - 4, 'puff', 5);
+            if (predY < groundY - 130 || (rally.score > 0 && (rally.score + 1) % 3 === 0)) {
+              rally.spinActive = true;
+              rally.spinProgress = 0;
+            }
+          }
+        }
+
+        // Matcha Mid-Air Smash or Ground Return
+        const hitCenterX = husky.x + husky.facing * 14;
+        const hitCenterY = husky.y + husky.hopY - 34;
+        const canHuskyHit = rally.turn === 'husky' || (rally.vy > 0 && rally.ballY >= groundY - 54);
+
+        if (canHuskyHit && Math.hypot(rally.ballX - hitCenterX, rally.ballY - hitCenterY) < 58) {
+          const isAirJump = husky.hopY < -42;
+          rally.turn = 'player';
+          rally.huskyPaddleSwing = 1;
           rally.score++;
-          rallyScoreEl.textContent = `Rally: ${rally.score}`;
-          husky.hopVy = -220;
-          husky.wagBoost = 1.6;
+          rally.best = Math.max(rally.best, rally.score);
+          updateRallyHud();
+
+          const aimX = canvasW * (0.2 + Math.random() * 0.6);
+          rally.vx = Math.max(-230, Math.min(230, (aimX - rally.ballX) * 0.92));
+
+          if (isAirJump) {
+            rally.isSmash = true;
+            const targetPeakY = Math.max(76, Math.min(rally.ballY - 55, groundY - 210));
+            rally.vy = -Math.sqrt(2 * 540 * Math.max(45, rally.ballY - targetPeakY));
+            spawnTrickParticles(rally.ballX, rally.ballY, 'star', 8);
+            showThoughtBubble(husky.hopY < -105 ? 'AIR SMASH!' : 'JUMP SHOT!');
+            playHuskyVoice('bark');
+          } else {
+            rally.isSmash = false;
+            rally.vy = -485;
+            if (husky.hopY === 0) husky.hopVy = -220;
+            showThoughtBubble(rally.score % 5 === 0 ? `${rally.score}x STREAK!` : 'GOT IT~!');
+          }
+          husky.wagBoost = 1.9;
           playPaddleTok();
         } else if (rally.ballY > groundY + 12) {
+          // Stress-free auto re-serve (keeps Best score intact!)
+          rally.score = 0;
+          updateRallyHud();
+          rally.isSmash = false;
           rally.ballY = groundY - 110;
-          rally.vy = -380;
-          rally.vx = (canvasW * 0.5 - rally.ballX) * 0.6;
+          rally.vy = -420;
+          rally.vx = (canvasW * 0.5 - rally.ballX) * 0.7;
+          rally.turn = 'husky';
+          showThoughtBubble('NEW SERVE~');
         }
       }
 
@@ -2383,15 +2773,7 @@
         drawGoldenBone(treat.x, treat.y, treat.rot);
       }
 
-      if (rally.active) {
-        ctx.fillStyle = '#FFE270';
-        ctx.strokeStyle = '#C99E2C';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(rally.ballX, rally.ballY, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
+      drawRallyExtras(t);
 
       drawSnow(t, dt);
 
@@ -2406,25 +2788,51 @@
       husky.trickAngle = 0;
       husky.trickScaleY = 1;
       husky.trickPawLift = 0;
+      husky.dragging = false;
+      if (husky.cosplay === 'none') {
+        husky.cosplay = 'pickleball';
+        rally.autoVisor = true;
+      } else {
+        rally.autoVisor = false;
+      }
       rally.active = true;
       rally.score = 0;
-      rally.ballX = canvasW * 0.5;
-      rally.ballY = groundY - 120;
-      rally.vx = 110;
-      rally.vy = -340;
-      rallyScoreEl.textContent = 'Rally: 0';
+      rally.turn = 'player';
+      rally.isSmash = false;
+      rally.trail = [];
+      rally.bonuses = [];
+      rally.popups = [];
+      rally.swingFX = null;
+      rally.huskyPaddleSwing = 1;
+      rally.spinActive = false;
+      rally.airSpin = 0;
+      rally.bonusTimer = 1.0;
+      rally.ballX = husky.x + husky.facing * 18;
+      rally.ballY = groundY - 60;
+      rally.vx = (husky.x > canvasW * 0.5 ? -1 : 1) * 130;
+      rally.vy = -490;
+      spawnRallyBonus();
+      updateRallyHud();
       rallyHud.classList.add('active');
       bottomCard.classList.add('game-hidden');
-      showThoughtBubble('SERVE~!');
+      showThoughtBubble('TAP TO LOB!');
       playHuskyVoice('bark');
     }
 
     function endRally() {
       rally.active = false;
+      rally.spinActive = false;
+      rally.airSpin = 0;
+      rally.huskyPaddleSwing = 0;
+      if (rally.autoVisor && husky.cosplay === 'pickleball') {
+        husky.cosplay = 'none';
+      }
+      rally.autoVisor = false;
       rallyHud.classList.remove('active');
       bottomCard.classList.remove('game-hidden');
       const note = PICKLEBALL_NOTES[Math.floor(Math.random() * PICKLEBALL_NOTES.length)];
-      setNote('Zen Pickleball', note, false);
+      const badge = rally.best > 0 ? `Pickleball · Best ${rally.best}` : 'Zen Pickleball';
+      setNote(badge, note, false);
       showThoughtBubble('GG~!');
       playChime(659.25, 0.45, 0.02);
     }
@@ -2435,13 +2843,69 @@
       }
     }
 
+    function closeFarewellModal() {
+      farewellModal.classList.remove('open');
+    }
+
+    farewellBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      unlockAutoMusic();
+      if (rally.active) endRally();
+      farewellBtn.classList.remove('has-unread');
+      farewellModal.classList.add('open');
+    });
+
+    closeFarewellBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeFarewellModal();
+    });
+
+    farewellModal.addEventListener('click', (e) => {
+      if (e.target === farewellModal) closeFarewellModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && farewellModal.classList.contains('open')) {
+        closeFarewellModal();
+      }
+    });
+
     window.addEventListener('pointermove', (e) => {
       parallax.targetX = ((e.clientX / Math.max(1, canvasW)) - 0.5) * 2;
       parallax.targetY = ((e.clientY / Math.max(1, canvasH)) - 0.5) * 2;
-      if (e.pointerType === 'mouse' && !rally.active && !treat.active && husky.trick !== 'zoomies') {
-        husky.targetX = Math.max(58, Math.min(canvasW - 58, e.clientX));
+
+      if (!husky.dragging) {
+        if (e.pointerType === 'mouse' && !rally.active && !treat.active && husky.trick !== 'zoomies') {
+          husky.targetX = Math.max(58, Math.min(canvasW - 58, e.clientX));
+        }
+        return;
+      }
+      const x = e.clientX;
+      const y = e.clientY;
+      husky.dragPointerVx = (x - husky.lastPointerX) * 60;
+      husky.lastPointerX = x;
+      husky.x = Math.max(46, Math.min(canvasW - 46, x - husky.dragOffsetX));
+      husky.targetX = husky.x;
+      const nextGroundY = Math.max(110, Math.min(groundY + 12, y - husky.dragOffsetY));
+      husky.hopY = nextGroundY - husky.y;
+      if (Math.abs(husky.dragPointerVx) > 25) {
+        husky.facing = husky.dragPointerVx > 0 ? 1 : -1;
       }
     });
+
+    function releaseHuskyDrag() {
+      if (!husky.dragging) return;
+      husky.dragging = false;
+      husky.dragPointerVx = 0;
+      husky.hopVy = 40;
+      husky.wagBoost = 1.8;
+      showThoughtBubble('WHEEE~!');
+    }
+
+    window.addEventListener('pointerup', releaseHuskyDrag);
+    window.addEventListener('pointercancel', releaseHuskyDrag);
 
     canvas.addEventListener('pointerdown', (e) => {
       unlockAutoMusic();
@@ -2451,8 +2915,25 @@
       const y = e.clientY;
 
       if (rally.active) {
-        rally.vy = -460;
-        rally.vx = Math.max(-190, Math.min(190, (x - rally.ballX) * 0.75));
+        rally.swingFX = { x, y, rot: -0.68, life: 0.28 };
+        // Tapping higher in the sky sends a high lob so Matcha leaps up for an aerial smash!
+        const isHighLob = y < groundY - 100;
+        const targetPeakY = Math.max(72, groundY - (isHighLob ? 235 : 170));
+        if (rally.ballY > targetPeakY + 25) {
+          rally.vy = -Math.sqrt(2 * 540 * (rally.ballY - targetPeakY));
+        } else {
+          rally.vy = -270;
+        }
+        const targetX = Math.max(64, Math.min(canvasW - 64, x));
+        rally.vx = Math.max(-240, Math.min(240, (targetX - rally.ballX) * 0.95));
+        rally.isSmash = isHighLob;
+        if (rally.turn === 'player') {
+          rally.score++;
+          rally.best = Math.max(rally.best, rally.score);
+          updateRallyHud();
+        }
+        rally.turn = 'husky';
+        spawnTrickParticles(rally.ballX, rally.ballY, 'star', 4);
         playPaddleTok();
         return;
       }
@@ -2490,10 +2971,19 @@
         return;
       }
 
-      // 5. Tap Matcha -> hop + Husky voice + thought bubble
-      if (Math.hypot(x - husky.x, y - (husky.y - 34)) <= 54) {
-        if (!husky.trick) husky.hopVy = -245;
-        husky.wagBoost = 2.0;
+      // 5. Grab & drag Matcha -> realistic hanging tilt + voice + bubble
+      const huskyCenterY = husky.y + husky.hopY - 34;
+      if (Math.hypot(x - husky.x, y - huskyCenterY) <= 58) {
+        husky.trick = null;
+        husky.trickAngle = 0;
+        husky.trickScaleY = 1;
+        husky.trickPawLift = 0;
+        husky.dragging = true;
+        husky.dragOffsetX = x - husky.x;
+        husky.dragOffsetY = y - (husky.y + husky.hopY);
+        husky.lastPointerX = x;
+        husky.dragPointerVx = 0;
+        husky.wagBoost = 2.2;
         const lines = ['AWOOO~', 'WOO-WOO!', 'GOOD VIBES', 'RIGHT HERE'];
         showThoughtBubble(lines[Math.floor(Math.random() * lines.length)]);
         playHuskyVoice('auto');
@@ -2507,20 +2997,6 @@
       if (y < groundY - 60) {
         launchLantern(x, y);
       }
-    });
-
-    farewellBtn.addEventListener('click', () => {
-      unlockAutoMusic();
-      farewellBtn.classList.remove('has-unread');
-      farewellModal.classList.add('open');
-    });
-
-    closeFarewellBtn.addEventListener('click', () => {
-      farewellModal.classList.remove('open');
-    });
-
-    farewellModal.addEventListener('click', (e) => {
-      if (e.target === farewellModal) farewellModal.classList.remove('open');
     });
 
     skyBtn.addEventListener('click', () => {
