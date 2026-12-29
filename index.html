@@ -401,15 +401,24 @@
         top: 10px;
         left: 10px;
         right: 10px;
+        align-items: flex-start;
+      }
+      .top-group {
+        gap: 5px;
+        flex-wrap: nowrap;
+      }
+      #farewellBtn {
+        white-space: nowrap;
       }
       .glass-btn {
-        padding: 7px 10px;
-        font-size: 11.5px;
+        padding: 6px 9px;
+        font-size: 11px;
+        white-space: nowrap;
       }
       .glass-btn.icon-only {
-        width: 33px;
-        height: 33px;
-        font-size: 14px;
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
       }
       .hero-header {
         top: 56px;
@@ -1070,7 +1079,23 @@
 
     function getTablePos() {
       const px = parallax.x * 16;
-      return { x: Math.max(66, canvasW * 0.14) + px, y: groundY + 14 };
+      const isNarrow = canvasW < 600;
+      const baseX = isNarrow ? canvasW * 0.22 : Math.max(66, canvasW * 0.14);
+      return { x: baseX + px, y: groundY + 14 };
+    }
+
+    function getJarPos() {
+      const tb = getTablePos();
+      const isNarrow = canvasW < 600;
+      const offset = isNarrow ? Math.min(72, canvasW * 0.19) : Math.min(92, Math.max(68, canvasW * 0.08));
+      return { x: tb.x + offset, y: groundY + 18 };
+    }
+
+    function getPaddlePos() {
+      const px = parallax.x * 16;
+      const isNarrow = canvasW < 600;
+      const baseX = isNarrow ? canvasW * 0.80 : Math.min(canvasW - 64, canvasW * 0.85);
+      return { x: baseX + px, y: groundY + 15 };
     }
 
     function getJarPos() {
@@ -1121,7 +1146,8 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvasW = window.innerWidth;
       canvasH = window.innerHeight;
-      groundY = Math.round(canvasH * 0.64);
+      const isPortraitPhone = canvasH > canvasW && canvasW < 600;
+      groundY = Math.round(canvasH * (isPortraitPhone ? 0.56 : 0.64));
       canvas.width = Math.round(canvasW * dpr);
       canvas.height = Math.round(canvasH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
