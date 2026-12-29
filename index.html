@@ -25,6 +25,11 @@
       user-select: none;
     }
 
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     #sanctuaryCanvas {
       position: fixed;
       inset: 0;
@@ -198,18 +203,28 @@
     .bottom-card {
       position: fixed;
       left: 50%;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(10px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: min(92vw, 480px);
-      padding: 16px 18px 14px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(25, 42, 49, 0.84), rgba(17, 30, 37, 0.92));
+      width: min(92vw, 460px);
+      padding: 12px 15px 11px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(25, 42, 49, 0.80), rgba(17, 30, 37, 0.88));
       border: 1px solid rgba(255, 250, 238, 0.2);
-      box-shadow: 0 18px 42px rgba(5, 12, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 34px rgba(5, 12, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       z-index: 20;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease, padding 0.2s ease;
+    }
+
+    .bottom-card.minimized .note-text,
+    .bottom-card.minimized .support-note,
+    .bottom-card.minimized .card-actions {
+      display: none;
+    }
+
+    .bottom-card.minimized .card-meta {
+      margin-bottom: 7px;
     }
 
     .bottom-card.game-hidden {
@@ -222,32 +237,55 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 11px;
+      margin-bottom: 4px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #F2C97D;
     }
 
+    .meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-toggle-btn {
+      border: 1px solid rgba(255, 250, 238, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFDF7;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .note-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(19px, 3.6vw, 22px);
+      font-size: clamp(17px, 3.5vw, 20.5px);
       font-weight: 600;
-      line-height: 1.32;
+      line-height: 1.28;
       color: #FFFDF7;
-      min-height: 46px;
+      min-height: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .note-text.flash {
+      opacity: 0.35;
     }
 
     .support-note {
       display: none;
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
       background: rgba(255, 224, 130, 0.12);
       border: 1px solid rgba(255, 224, 130, 0.28);
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      line-height: 1.4;
       color: #FFF3D1;
     }
 
@@ -259,24 +297,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 10px;
-      margin-bottom: 10px;
-      gap: 10px;
+      margin-top: 7px;
+      margin-bottom: 7px;
+      gap: 8px;
     }
 
     .privacy-label {
-      font-size: 11px;
-      color: rgba(255, 250, 238, 0.62);
+      font-size: 10.5px;
+      color: rgba(255, 250, 238, 0.58);
     }
 
     .another-btn {
-      padding: 6px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 250, 238, 0.28);
       background: rgba(255, 255, 255, 0.08);
       color: #FFFDF7;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.18s ease, transform 0.15s ease;
@@ -293,11 +331,11 @@
     .whisper-form {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 4px 4px 4px 14px;
+      gap: 6px;
+      padding: 3px 3px 3px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 250, 238, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 250, 238, 0.22);
     }
 
     .whisper-input {
@@ -307,22 +345,24 @@
       background: transparent;
       color: #FFFDF7;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 16px;
+      line-height: 1.25;
       min-width: 0;
     }
 
     .whisper-input::placeholder {
-      color: rgba(255, 250, 238, 0.48);
+      color: rgba(255, 250, 238, 0.52);
+      font-size: 12.5px;
     }
 
     .send-btn {
-      padding: 8px 16px;
+      padding: 7px 14px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(180deg, #F7CE68, #E2A944);
       color: #1A242D;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(226, 169, 68, 0.32);
@@ -421,50 +461,6 @@
       background: rgba(255, 255, 255, 0.2);
     }
 
-    .letter-prompt-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 236, 179, 0.22);
-    }
-
-    .letter-prompt-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #F2C97D;
-      margin-bottom: 6px;
-    }
-
-    .letter-textarea {
-      width: 100%;
-      min-height: 74px;
-      resize: vertical;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 250, 238, 0.18);
-      background: rgba(12, 22, 30, 0.55);
-      color: #FFFDF7;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 17px;
-      line-height: 1.4;
-      padding: 9px 11px;
-      outline: none;
-    }
-
-    .letter-textarea::placeholder {
-      color: rgba(255, 250, 238, 0.45);
-    }
-
-    .letter-status {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: #FFE49E;
-      min-height: 16px;
-    }
-
     @media (max-width: 560px) {
       .top-bar {
         top: 10px;
@@ -490,10 +486,32 @@
         font-size: 13px;
       }
       .hero-header {
-        top: 56px;
+        top: 50px;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .hero-sub {
+        font-size: 12px;
+      }
+      .tap-hint {
+        margin-top: 6px;
+        padding: 4px 10px;
+        font-size: 10.5px;
       }
       .bottom-card {
-        padding: 14px 14px 12px;
+        width: 94vw;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        padding: 10px 12px 9px;
+        border-radius: 18px;
+      }
+      .note-text {
+        font-size: 16.5px;
+        line-height: 1.25;
+      }
+      .card-actions {
+        margin-top: 5px;
+        margin-bottom: 6px;
       }
     }
   </style>
@@ -516,7 +534,7 @@
   <!-- Title Header -->
   <div class="hero-header">
     <h1 class="hero-title">A Little Light for 2027</h1>
-    <p class="hero-sub">Matcha the Husky is right here with you.</p>
+    <p class="hero-sub">Matcha the Husky is cheering you on.</p>
     <div id="tapHint" class="tap-hint">Tap Matcha, 故事 · 酒, Treat jar, Moon/Sun, or Paddle</div>
   </div>
 
@@ -530,7 +548,10 @@
   <div id="bottomCard" class="bottom-card">
     <div class="card-meta">
       <span id="noteBadge">Today's Note</span>
-      <span id="dateLabel">2027</span>
+      <span class="meta-right">
+        <span id="dateLabel">2027</span>
+        <button id="cardToggleBtn" class="card-toggle-btn" type="button" title="Minimize or expand note">Hide ▾</button>
+      </span>
     </div>
     <p id="noteText" class="note-text"></p>
     <div id="supportNote" class="support-note">
@@ -540,9 +561,9 @@
       <span class="privacy-label">Private · nothing is saved</span>
       <button id="anotherBtn" class="another-btn" type="button">Another note</button>
     </div>
-    <form id="whisperForm" class="whisper-form">
+    <form id="whisperForm" class="whisper-form" autocomplete="off">
       <input id="whisperInput" class="whisper-input" type="text" placeholder="Whisper to Matcha..." maxlength="160" autocomplete="off" />
-      <button class="send-btn" type="submit">Send</button>
+      <button id="whisperSendBtn" class="send-btn" type="submit">Send</button>
     </form>
   </div>
 
@@ -550,12 +571,12 @@
   <div id="farewellModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farewellHeading">
     <div class="modal-card">
       <div class="farewell-date" style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#F6D379;margin-bottom:10px;">31 December 2026</div>
-      <h2 id="farewellHeading" class="modal-title">Wishing You a Gentle 2027</h2>
+      <h2 id="farewellHeading" class="modal-title">Wishing You a Great 2027</h2>
       <div class="modal-body">
         <p>Walking away from something that no longer makes you happy takes real courage—especially without having every next step figured out yet.</p>
-        <p>You do not need to rush. Take time to rest, breathe, enjoy slow mornings, and let good things find you at their own pace. Even in small everyday moments, your calm presence made workdays brighter.</p>
-        <p>Whenever a day feels heavy or quiet, Matcha will be waiting right here to keep you company.</p>
-        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:#F6D379;margin-top:18px;">— You are the best</p>
+        <p>You do not need to rush. Take time to rest, enjoy slow mornings, and let good things line up at their own pace. Even though we were not in the same team, it has been genuinely great getting to know you—thank you for always being so friendly and easygoing whenever we crossed paths.</p>
+        <p>Whenever you feel like taking a quick breather, playing a pickleball rally, or having a laugh, this little meadow is always here for fun.</p>
+        <p style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;color:#F6D379;margin-top:18px;">— Wishing you all the best in 2027!</p>
       </div>
       <div class="modal-footer">
         <button id="closeFarewellBtn" class="farewell-close" type="button">Back to Matcha</button>
@@ -587,6 +608,7 @@
     const exitRallyBtn = document.getElementById('exitRallyBtn');
 
     const bottomCard = document.getElementById('bottomCard');
+    const cardToggleBtn = document.getElementById('cardToggleBtn');
     const noteBadge = document.getElementById('noteBadge');
     const dateLabel = document.getElementById('dateLabel');
     const noteText = document.getElementById('noteText');
@@ -598,6 +620,7 @@
     let canvasW = window.innerWidth;
     let canvasH = window.innerHeight;
     let groundY = Math.round(canvasH * 0.65);
+    let isInputFocused = false;
 
     const SKY_MODES = ['live', 'day', 'sunset', 'night'];
     let skyIdx = 0;
@@ -612,50 +635,50 @@
     const DAILY_NOTES = [
       "Plot twist: you are going to look back at this chapter and smile at how bravely you bet on yourself.",
       "Slow mornings, warm drinks, and quiet wins count just as much as big milestones.",
-      "Matcha just checked the forecast for 2027: high chance of soft joy and unexpected good news.",
+      "Matcha just checked the forecast for 2027: high chance of good laughs and unexpected great news.",
       "You do not need to have every step mapped out—just the next kind step in front of you.",
       "Even on cloudy days, you are still moving forward. Rest is part of the rhythm, not a detour.",
-      "Matcha just gave you a 10/10 review: wonderful human, great taste, unstoppable future.",
-      "May 2027 bring you people who feel like warm sunlight and spaces where you can exhale.",
-      "Your pace is allowed to be gentle. Good things grow deeply when they are not rushed.",
-      "A small reminder: you have already survived 100% of your toughest days—and stayed kind.",
-      "Here is to new adventures, cozy nights, and the quiet confidence that things are working out for you."
+      "Matcha just gave you a 10/10 review: awesome human, great taste, unstoppable future.",
+      "May 2027 bring you great opportunities, good company, and spaces where you can exhale.",
+      "Your pace is allowed to be unhurried. Good things grow strong when they are not rushed.",
+      "A small reminder: you have already handled 100% of your toughest days—and stayed grounded.",
+      "Here is to new adventures, easygoing days, and the quiet confidence that things are working out for you."
     ];
 
     const WINE_NOTES = [
-      "慢慢来，你已经很棒了。把今天的烦恼放下，这一杯敬温柔而勇敢的自己。",
-      "你有故事，我有酒——敬所有不期而遇的好运，也敬跌跌撞撞却依然发光的你。",
-      "不必急着赶路，风会记住你的努力，时间也会把最好的礼物悄悄留给你。",
-      "愿2027年的你，眼里有星辰大海，心里有安静的小确幸，三餐四季都顺心。",
-      "累了就坐下来喝一杯吧，世界很大，但在这里你永远不需要假装坚强。",
-      "敬那些咬牙坚持过的夜晚，它们终将成为你未来笑着讲出来的精彩故事。",
+      "慢慢来，你已经很棒了。把今天的烦恼放下，这一杯敬坦率而勇敢的自己。",
+      "你有故事，我有酒——敬所有不期而遇的好运，也敬一路向前、闪闪发光的你。",
+      "不必急着赶路，风会记住你的努力，时间也会把最好的机会悄悄留给你。",
+      "愿2027年的你，眼里有星辰大海，心里有自在的小确幸，万事皆顺遂。",
+      "累了就坐下来歇一歇吧，充好电再出发，节奏由你自己决定。",
+      "敬那些咬牙坚持过的时刻，它们终将成为你未来笑着讲出来的精彩故事。",
       "愿你所求皆如愿，所行化坦途，多喜乐，长安宁，岁岁年年都自在。",
-      "生活偶尔会出难题，但你比自己想象的更有力量。干杯，明天又是闪闪发光的一天！",
+      "生活偶尔会出难题，但你比自己想象的更有力量。干杯，明天又是崭新的一天！",
       "别忘了好好照顾自己，按时吃饭、早点休息，剩下的好运交给时间去安排。",
-      "这一杯敬你敢于开始新篇章的勇气——最好的风景，一定还在前头等着你。",
-      "不管今天过得怎么样，能走到这里就已经值得被拥抱。Matcha永远站在你这边。",
-      "愿你在新的一年里，有酒可温，有梦可追，身边常伴懂你的人与温柔的风。"
+      "这一杯敬你开启新篇章的勇气——更好的风景，一定就在前头等着你。",
+      "不管今天过得怎么样，能走到这里就已经很厉害了。Matcha永远为你加油！",
+      "愿你在新的一年里，有酒可温，有梦可追，前路开阔，自在随心。"
     ];
 
     const TREAT_NOTES = [
       "CRUNCH~! Matcha caught that golden biscuit mid-air and sends you a 100% tail-wagging thank you!",
       "Best snack ever! Matcha says you deserve your favorite treat today too.",
       "Mid-air husky catch! That biscuit just boosted Matcha's good-luck aura for your whole week.",
-      "Matcha did a happy victory trot—may sweet little surprises land right in your lap this year."
+      "Matcha did a happy victory trot—may cool little surprises land right in your path this year."
     ];
 
     const LANTERN_WISHES = [
-      "2027 Sky Lantern Wish: May peaceful sleep, bright mornings, and gentle clarity follow you everywhere.",
-      "2027 Sky Lantern Wish: May every quiet effort you planted bloom brighter than you ever imagined.",
-      "2027 Sky Lantern Wish: May your heart stay light, your calendar balanced, and your laughter frequent.",
-      "2027 Sky Lantern Wish: May new doors open effortlessly and lead you to places where you truly belong.",
-      "2027 Sky Lantern Wish: May you always have warm company, good health, and reasons to celebrate."
+      "2027 Sky Lantern Wish: May peaceful sleep, bright mornings, and fresh clarity follow you everywhere.",
+      "2027 Sky Lantern Wish: May every quiet effort you planted pay off bigger than you ever imagined.",
+      "2027 Sky Lantern Wish: May your days stay light, your calendar balanced, and your laughter frequent.",
+      "2027 Sky Lantern Wish: May exciting new doors open effortlessly and lead to your best chapter yet.",
+      "2027 Sky Lantern Wish: May 2027 bring you good health, great momentum, and plenty of reasons to celebrate."
     ];
 
     const PICKLEBALL_NOTES = [
-      "Smooth, unhurried rally! Matcha says you have the calmest pickleball rhythm in the meadow.",
-      "Great soft game! Just like a good dink shot—stay relaxed, breathe, and let things flow.",
-      "Matcha loved chasing those gentle lobs! Zero stress, pure vibes."
+      "Smooth, unhurried rally! Matcha says you have the sharpest pickleball reflexes in the meadow.",
+      "Great soft game! Just like a clean dink shot—stay relaxed, breathe, and let things flow.",
+      "Matcha had a blast chasing those high lobs! Zero stress, pure vibes."
     ];
 
     function shuffleDeck(source, avoidItem) {
@@ -678,14 +701,96 @@
     let currentNote = dailyDeck.pop();
 
     function setNote(badge, text, showSupport = false) {
-      noteBadge.textContent = badge;
-      noteText.textContent = text;
-      currentNote = text;
-      supportNote.classList.toggle('visible', Boolean(showSupport));
+      if (bottomCard.classList.contains('minimized')) {
+        bottomCard.classList.remove('minimized');
+        if (cardToggleBtn) cardToggleBtn.textContent = 'Hide ▾';
+      }
+      noteText.classList.add('flash');
+      setTimeout(() => {
+        noteBadge.textContent = badge;
+        noteText.textContent = text;
+        currentNote = text;
+        supportNote.classList.toggle('visible', Boolean(showSupport));
+        noteText.classList.remove('flash');
+      }, 130);
+    }
+
+    // Friendly, platonic, non-repeating Whisper replies (English & Chinese keywords)
+    const WHISPER_REPLIES = {
+      tired: {
+        heavy: true,
+        keywords: ['tired', 'exhausted', 'sleepy', 'drained', 'burnout', 'fatigue', '累', '困', '疲惫', '好累'],
+        lines: [
+          "Sounds like a long day. Give yourself permission to clock out completely and get some real rest.",
+          "Even the most energetic huskies need long naps in the snow. Take it easy tonight—tomorrow can wait.",
+          "Rest is productive too. Put everything on pause and recharge at your own pace."
+        ]
+      },
+      anxious: {
+        heavy: true,
+        keywords: ['anxious', 'worried', 'worry', 'scared', 'nervous', 'overwhelmed', 'stress', 'stressed', 'lost', 'unsure', '焦虑', '担心', '迷茫', '烦', '压力'],
+        lines: [
+          "Take one slow breath in, and let it out. Watch the lanterns rise—you do not have to map out all of 2027 in one day.",
+          "Being in-between chapters is totally normal. One steady step at a time is more than enough.",
+          "Let that sky lantern carry some of the stress away. You have got a good head on your shoulders—things will fall into place."
+        ]
+      },
+      sad: {
+        heavy: true,
+        keywords: ['sad', 'cry', 'crying', 'lonely', 'alone', 'hurt', 'heavy', 'down', 'upset', 'miss', '难过', '伤心', '孤单', '想哭', '委屈'],
+        lines: [
+          "Rough days happen to everyone. No need to force cheerfulness—just take things slow and be kind to yourself today.",
+          "Heavy skies always clear up eventually. Grab a warm drink, take a breather, and let today pass gently.",
+          "Matcha sends a friendly paw wave—hope tomorrow feels a whole lot lighter for you."
+        ]
+      },
+      work: {
+        heavy: false,
+        keywords: ['job', 'work', 'interview', 'resume', 'career', 'quit', 'resign', 'boss', 'office', '工作', '辞职', '上班', '面试'],
+        lines: [
+          "Choosing a fresh start takes real guts. The right next opportunity will recognize your capability right away.",
+          "Your career is a marathon, not a sprint. Enjoy the breathing room before your next big move!",
+          "Matcha predicts great new doors ahead in 2027—take it at your own comfortable pace."
+        ]
+      },
+      happy: {
+        heavy: false,
+        keywords: ['happy', 'good', 'great', 'excited', 'yay', 'thank', 'smile', 'hi', 'hello', 'matcha', 'cute', '开心', '哈哈', '你好', '可爱', '棒'],
+        lines: [
+          "Matcha did a victory trot! Awesome to hear—keep riding that good momentum!",
+          "Great vibes! May 2027 bring you plenty more bright, easygoing days just like this.",
+          "Matcha sends a cool head-nod and 10/10 good luck for whatever you are up to next!"
+        ]
+      },
+      general: {
+        heavy: false,
+        keywords: [],
+        lines: [
+          "Matcha tucked your note into a sky lantern and sent it drifting high over the mountains for 2027.",
+          "Lantern launched! Whatever is on your mind today, wishing you smooth sailing and good news ahead.",
+          "Matcha gave a friendly nod—take a breather anytime and enjoy the winter meadow!",
+          "Your wish is floating up among the stars now. Wishing you an awesome week ahead!"
+        ]
+      }
+    };
+
+    function getWhisperResponse(rawText) {
+      const lower = rawText.toLowerCase();
+      for (const key of ['tired', 'anxious', 'sad', 'work', 'happy']) {
+        const group = WHISPER_REPLIES[key];
+        if (group.keywords.some((kw) => lower.includes(kw))) {
+          const pool = group.lines.filter((l) => l !== currentNote);
+          const pick = (pool.length ? pool : group.lines)[Math.floor(Math.random() * (pool.length || group.lines.length))];
+          return { text: pick, heavy: group.heavy, happy: key === 'happy' };
+        }
+      }
+      const gen = WHISPER_REPLIES.general.lines.filter((l) => l !== currentNote);
+      const pick = (gen.length ? gen : WHISPER_REPLIES.general.lines)[Math.floor(Math.random() * (gen.length || WHISPER_REPLIES.general.lines.length))];
+      return { text: pick, heavy: false, happy: false };
     }
 
     // =========================================================================
-    // 3. AUDIO ENGINE: POLYPHONIC COZY MUSIC + CLEAN, OBVIOUS REAL DOG VOICE
+    // 3. AUDIO ENGINE: POLYPHONIC COZY MUSIC + HANDSOME LOW-VOLUME HUSKY VOICE
     // =========================================================================
     let audioCtx = null;
     let soundEnabled = false;
@@ -693,46 +798,32 @@
     let songIdx = 0;
     let songStep = 0;
     let musicTimer = null;
-    let activeVoiceAudio = null;
-    let activeVoiceTimer = null;
+    let activeVoiceSource = null;
 
-    // Optional custom real Husky clip: upload "husky.mp3" to your GitHub repo
-    // and the live site will automatically use it first!
-    let realHuskyReady = false;
-    const realHuskyAudio = new Audio('./husky.mp3');
+    // Pre-fetch raw audio buffers so Web Audio can pitch-shift & EQ them reliably
+    // on ALL phones (mobile <audio> elements often ignore preservesPitch=false!)
+    let customHuskyRaw = null;
+    let customHuskyBuffer = null;
+    let studioDogRaw = null;
+    let studioDogBuffer = null;
+    let decodePromise = null;
 
-    // Studio-clean, friendly dog clips deepened into a cool adult husky register
-    const STUDIO_DOG_CLIPS = {
-      bark: {
-        audio: new Audio('https://assets.mixkit.co/active_storage/sfx/741/741-preview.mp3'),
-        startSec: 0.0,
-        maxMs: 650,
-        vol: 0.72,
-        rate: 0.65
-      },
-      doubleBark: {
-        audio: new Audio('https://assets.mixkit.co/active_storage/sfx/741/741-preview.mp3'),
-        startSec: 1.35,
-        maxMs: 1180,
-        vol: 0.72,
-        rate: 0.62
-      },
-      happy: {
-        audio: new Audio('https://assets.mixkit.co/active_storage/sfx/741/741-preview.mp3'),
-        startSec: 2.65,
-        maxMs: 1260,
-        vol: 0.70,
-        rate: 0.64
-      }
+    fetch('./husky.mp3')
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((buf) => { customHuskyRaw = buf; })
+      .catch(() => {});
+
+    fetch('https://assets.mixkit.co/active_storage/sfx/741/741-preview.mp3')
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((buf) => { studioDogRaw = buf; })
+      .catch(() => {});
+
+    // Deep, unhurried adult Siberian Husky vocal slices (dropped >1 octave + chest EQ)
+    const HUSKY_VOICE_SLICES = {
+      bark: { startSec: 0.03, spanSec: 0.25, rateStart: 0.51, rateEnd: 0.45, gain: 0.18 },
+      doubleBark: { startSec: 1.36, spanSec: 0.47, rateStart: 0.49, rateEnd: 0.44, gain: 0.19 },
+      happy: { startSec: 2.66, spanSec: 0.44, rateStart: 0.52, rateEnd: 0.46, gain: 0.17 }
     };
-
-    Object.values(STUDIO_DOG_CLIPS).forEach((entry) => {
-      entry.audio.preload = 'auto';
-      entry.audio.volume = entry.vol;
-      entry.audio.preservesPitch = false;
-      entry.audio.mozPreservesPitch = false;
-      entry.audio.webkitPreservesPitch = false;
-    });
 
     // 3 curated cozy tracks: felt-piano chords + delicate melody (migraine-safe)
     const SONGS = [
@@ -813,7 +904,37 @@
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
+        prepareHuskyBuffers();
       } catch (e) {}
+    }
+
+    function prepareHuskyBuffers() {
+      if (!audioCtx) return Promise.resolve();
+      if (decodePromise) return decodePromise;
+      if (!customHuskyRaw && !studioDogRaw) return Promise.resolve();
+
+      decodePromise = (async () => {
+        try {
+          if (customHuskyRaw && !customHuskyBuffer) {
+            customHuskyBuffer = await audioCtx.decodeAudioData(customHuskyRaw.slice(0));
+          }
+        } catch (e) {
+          customHuskyRaw = null;
+        }
+        try {
+          if (studioDogRaw && !studioDogBuffer) {
+            studioDogBuffer = await audioCtx.decodeAudioData(studioDogRaw.slice(0));
+          }
+        } catch (e) {
+          studioDogRaw = null;
+        }
+      })().finally(() => {
+        if ((!customHuskyBuffer && customHuskyRaw) || (!studioDogBuffer && studioDogRaw)) {
+          decodePromise = null;
+        }
+      });
+
+      return decodePromise;
     }
 
     function unlockAutoMusic() {
@@ -896,98 +1017,161 @@
       if (!audioCtx) return;
       try {
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const lpf = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
-        const isHowl = clipKey === 'doubleBark';
-        const dur = isHowl ? 0.52 : 0.22;
+        const puffs = clipKey === 'doubleBark'
+          ? [{ t: 0, dur: 0.24, f0: 118, fPeak: 146 }, { t: 0.28, dur: 0.34, f0: 124, fPeak: 158 }]
+          : clipKey === 'happy'
+            ? [{ t: 0, dur: 0.22, f0: 122, fPeak: 154 }, { t: 0.25, dur: 0.24, f0: 116, fPeak: 142 }]
+            : [{ t: 0, dur: 0.28, f0: 115, fPeak: 148 }];
 
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(isHowl ? 210 : 195, now);
-        osc.frequency.exponentialRampToValueAtTime(isHowl ? 290 : 240, now + dur * 0.35);
-        osc.frequency.exponentialRampToValueAtTime(145, now + dur);
+        puffs.forEach((p) => {
+          const t0 = now + p.t;
+          const glottal = audioCtx.createOscillator();
+          const chestSub = audioCtx.createOscillator();
+          const f1 = audioCtx.createBiquadFilter();
+          const lpf = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
 
-        lpf.type = 'lowpass';
-        lpf.frequency.setValueAtTime(680, now);
+          glottal.type = 'sawtooth';
+          chestSub.type = 'triangle';
 
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          glottal.frequency.setValueAtTime(p.f0, t0);
+          glottal.frequency.exponentialRampToValueAtTime(p.fPeak, t0 + p.dur * 0.28);
+          glottal.frequency.exponentialRampToValueAtTime(p.f0 * 0.78, t0 + p.dur);
 
-        osc.connect(lpf);
-        lpf.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.03);
+          chestSub.frequency.setValueAtTime(p.f0 * 0.5, t0);
+          chestSub.frequency.exponentialRampToValueAtTime(p.fPeak * 0.5, t0 + p.dur * 0.28);
+          chestSub.frequency.exponentialRampToValueAtTime(p.f0 * 0.4, t0 + p.dur);
+
+          f1.type = 'bandpass';
+          f1.frequency.setValueAtTime(290, t0);
+          f1.frequency.exponentialRampToValueAtTime(380, t0 + p.dur * 0.3);
+          f1.frequency.exponentialRampToValueAtTime(240, t0 + p.dur);
+          f1.Q.setValueAtTime(2.4, t0);
+
+          lpf.type = 'lowpass';
+          lpf.frequency.setValueAtTime(560, t0);
+
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.048, t0 + 0.032);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + p.dur);
+
+          const noiseLen = Math.floor(audioCtx.sampleRate * 0.09);
+          const noiseBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < noiseLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / noiseLen);
+          }
+          const noise = audioCtx.createBufferSource();
+          const noiseFilter = audioCtx.createBiquadFilter();
+          const noiseGain = audioCtx.createGain();
+          noise.buffer = noiseBuf;
+          noiseFilter.type = 'bandpass';
+          noiseFilter.frequency.setValueAtTime(320, t0);
+          noiseFilter.Q.setValueAtTime(1.5, t0);
+          noiseGain.gain.setValueAtTime(0.024, t0);
+          noiseGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+
+          glottal.connect(f1);
+          chestSub.connect(lpf);
+          f1.connect(lpf);
+          lpf.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          noise.connect(noiseFilter);
+          noiseFilter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+
+          glottal.start(t0);
+          chestSub.start(t0);
+          noise.start(t0);
+          glottal.stop(t0 + p.dur + 0.03);
+          chestSub.stop(t0 + p.dur + 0.03);
+        });
       } catch (e) {}
     }
 
-    function playStudioDogClip(clipKey) {
-      const entry = STUDIO_DOG_CLIPS[clipKey] || STUDIO_DOG_CLIPS.bark;
-      const audioEl = entry.audio;
-      const targetRate = Math.max(0.5, Math.min(1.5, entry.rate + (Math.random() - 0.5) * 0.04));
+    async function playStudioDogClip(clipKey) {
+      ensureAudio();
+      if (!audioCtx) return;
 
-      try {
-        audioEl.pause();
-        audioEl.currentTime = entry.startSec;
-        audioEl.volume = entry.vol;
-        audioEl.preservesPitch = false;
-        audioEl.mozPreservesPitch = false;
-        audioEl.webkitPreservesPitch = false;
-        audioEl.playbackRate = targetRate;
-        activeVoiceAudio = audioEl;
+      await prepareHuskyBuffers();
 
-        const playPromise = audioEl.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.then(() => {
-            audioEl.playbackRate = targetRate;
-          }).catch(() => {
-            playFallbackHuskyVoice(clipKey);
-          });
-        }
-
-        // Smooth fade-out before pausing so there is never an abrupt click
-        const fadeStart = Math.max(140, entry.maxMs - 160);
-        activeVoiceTimer = setTimeout(() => {
-          try {
-            let step = 0;
-            const fadeInterval = setInterval(() => {
-              step++;
-              audioEl.volume = Math.max(0, entry.vol * (1 - step / 5));
-              if (step >= 5) {
-                clearInterval(fadeInterval);
-                audioEl.pause();
-                audioEl.volume = entry.vol;
-              }
-            }, 25);
-          } catch (e) {}
-          activeVoiceTimer = null;
-        }, fadeStart);
-      } catch (e) {
-        playFallbackHuskyVoice(clipKey);
+      if (activeVoiceSource) {
+        try { activeVoiceSource.stop(); } catch (e) {}
+        activeVoiceSource = null;
       }
+
+      const now = audioCtx.currentTime;
+
+      // 1. Custom ./husky.mp3 if uploaded to your repo
+      if (customHuskyBuffer) {
+        try {
+          const src = audioCtx.createBufferSource();
+          const gain = audioCtx.createGain();
+          src.buffer = customHuskyBuffer;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+          src.connect(gain);
+          gain.connect(audioCtx.destination);
+          activeVoiceSource = src;
+          src.start(now);
+          return;
+        } catch (e) {}
+      }
+
+      // 2. Pitch-shifted (>1 octave deeper) + Chest-EQ'd Web Audio Buffer
+      if (studioDogBuffer) {
+        try {
+          const slice = HUSKY_VOICE_SLICES[clipKey] || HUSKY_VOICE_SLICES.bark;
+          const jitter = (Math.random() - 0.5) * 0.03;
+          const rStart = Math.max(0.42, slice.rateStart + jitter);
+          const rEnd = Math.max(0.40, slice.rateEnd + jitter);
+          const wallDur = slice.spanSec / ((rStart + rEnd) * 0.5);
+
+          const src = audioCtx.createBufferSource();
+          src.buffer = studioDogBuffer;
+          src.playbackRate.setValueAtTime(rStart, now);
+          src.playbackRate.linearRampToValueAtTime(rEnd, now + wallDur);
+
+          const hpf = audioCtx.createBiquadFilter();
+          hpf.type = 'highpass';
+          hpf.frequency.setValueAtTime(80, now);
+
+          const chestEQ = audioCtx.createBiquadFilter();
+          chestEQ.type = 'peaking';
+          chestEQ.frequency.setValueAtTime(175, now);
+          chestEQ.Q.setValueAtTime(1.15, now);
+          chestEQ.gain.setValueAtTime(8.5, now);
+
+          const warmthLPF = audioCtx.createBiquadFilter();
+          warmthLPF.type = 'lowpass';
+          warmthLPF.frequency.setValueAtTime(660, now);
+          warmthLPF.Q.setValueAtTime(0.75, now);
+
+          const env = audioCtx.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(slice.gain, now + 0.032);
+          env.gain.setValueAtTime(slice.gain, now + Math.max(0.05, wallDur - 0.14));
+          env.gain.exponentialRampToValueAtTime(0.0001, now + wallDur);
+
+          src.connect(hpf);
+          hpf.connect(chestEQ);
+          chestEQ.connect(warmthLPF);
+          warmthLPF.connect(env);
+          env.connect(audioCtx.destination);
+
+          activeVoiceSource = src;
+          src.start(now, slice.startSec, slice.spanSec);
+          return;
+        } catch (e) {}
+      }
+
+      // 3. Offline / CORS fallback: deep breathy adult Husky chest "boof"
+      playFallbackHuskyVoice(clipKey);
     }
 
     function playHuskyVoice(mode = 'auto') {
       if (!soundEnabled) return;
-
-      if (activeVoiceTimer) {
-        clearTimeout(activeVoiceTimer);
-        activeVoiceTimer = null;
-      }
-      if (activeVoiceAudio) {
-        try { activeVoiceAudio.pause(); } catch (e) {}
-      }
-
-      if (realHuskyReady) {
-        try {
-          realHuskyAudio.currentTime = 0;
-          realHuskyAudio.volume = 0.85;
-          activeVoiceAudio = realHuskyAudio;
-          realHuskyAudio.play().catch(() => {});
-          return;
-        } catch (e) {}
-      }
 
       let clipKey = 'bark';
       if (mode === 'bark') {
@@ -1045,22 +1229,22 @@
     const smokePuffs = [];
     let smokeTimer = 0;
 
-    // Special trick particle effects (hearts, stars, snow puffs)
+    // Special trick particle effects (stars & snow puffs)
     const trickParticles = [];
 
     function spawnTrickParticles(x, y, type, count) {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / Math.max(1, count) + (Math.random() - 0.5) * 0.6;
-        const speed = type === 'heart' ? 28 + Math.random() * 24 : 55 + Math.random() * 75;
+        const speed = 55 + Math.random() * 75;
         trickParticles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
-          vy: type === 'heart' ? -(35 + Math.random() * 35) : Math.sin(angle) * speed - 35,
+          vy: Math.sin(angle) * speed - 35,
           type,
-          size: type === 'heart' ? 7 + Math.random() * 4 : 4 + Math.random() * 4,
+          size: 4.5 + Math.random() * 4,
           life: 1,
-          decay: type === 'heart' ? 0.65 : 1.15 + Math.random() * 0.4
+          decay: 1.1 + Math.random() * 0.4
         });
       }
     }
@@ -1068,7 +1252,7 @@
     const SPECIAL_TRICKS = [
       { id: 'backflip', bubble: '360° FLIP!', voice: 'howl', dur: 0.92 },
       { id: 'zoomies', bubble: 'ZOOMIES!', voice: 'bark', dur: 1.35 },
-      { id: 'pawWave', bubble: 'HI~ ♥', voice: 'happy', dur: 1.25 },
+      { id: 'pawWave', bubble: 'HI THERE! ✨', voice: 'happy', dur: 1.25 },
       { id: 'rollover', bubble: 'ROLL~!', voice: 'talk', dur: 1.05 }
     ];
 
@@ -1088,7 +1272,7 @@
       playHuskyVoice(trick.voice);
 
       if (trick.id === 'pawWave') {
-        spawnTrickParticles(husky.x + husky.facing * 24, husky.y - 44, 'heart', 6);
+        spawnTrickParticles(husky.x + husky.facing * 24, husky.y - 44, 'star', 6);
       } else if (trick.id === 'rollover') {
         spawnTrickParticles(husky.x, husky.y - 6, 'puff', 7);
       } else if (trick.id === 'backflip') {
@@ -1148,12 +1332,12 @@
     }
 
     const COSPLAYS = [
-      { id: 'none', bubble: 'HANDSOME!' },
+      { id: 'none', bubble: 'READY!' },
       { id: 'aviator', bubble: 'TOO COOL' },
       { id: 'batman', bubble: 'DARK WOLF' },
       { id: 'pickleball', bubble: 'PRO PUP!' },
       { id: 'wizard', bubble: '2027 MAGIC' },
-      { id: 'scarf', bubble: 'SO COZY~' }
+      { id: 'scarf', bubble: 'WINTER READY' }
     ];
     let cosplayIdx = 0;
 
@@ -1177,6 +1361,7 @@
       trickScaleY: 1,
       trickPawLift: 0,
       zoomOriginX: canvasW * 0.5,
+      comfortAura: 0,
       dragging: false,
       dragOffsetX: 0,
       dragOffsetY: 0,
@@ -1230,20 +1415,42 @@
       return { x: baseX + px, y: groundY + 15 };
     }
 
-    function launchLantern(x, y, silentNote = false) {
+    const LANTERN_CHIMES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+    let lanternChimeIdx = 0;
+
+    function spawnSingleLantern(lx, ly, scaleOverride, extraDrift = false) {
+      const scale = scaleOverride || (0.92 + Math.random() * 0.36);
       lanterns.push({
-        x,
-        y,
-        vy: 24 + Math.random() * 14,
+        x: lx,
+        y: ly,
+        vy: 8 + Math.random() * 5.5,
+        driftX: (Math.random() - 0.5) * (extraDrift ? 46 : 20),
         sway: Math.random() * Math.PI * 2,
-        scale: 0.85 + Math.random() * 0.3,
-        alpha: 1
+        flicker: Math.random() * Math.PI * 2,
+        scale,
+        hueShift: Math.random()
       });
+    }
+
+    function launchLantern(x, y, silentNote = false, fromOrb = false) {
+      // Spawn one glowing 3D lantern per tap so you can light up the sky one by one
+      const spawnX = fromOrb ? x + (Math.random() - 0.5) * 28 : x;
+      const spawnY = fromOrb ? y + (Math.random() - 0.5) * 16 : y;
+      spawnSingleLantern(spawnX, spawnY, null, fromOrb);
+      spawnTrickParticles(spawnX, spawnY, 'star', 5);
+
+      if (lanterns.length > 85) {
+        lanterns.shift();
+      }
+
+      const chimeFreq = LANTERN_CHIMES[lanternChimeIdx % LANTERN_CHIMES.length];
+      lanternChimeIdx++;
+      playChime(chimeFreq, 0.55, 0.02);
+
       if (!silentNote) {
         if (lanternDeck.length === 0) lanternDeck = shuffleDeck(LANTERN_WISHES, currentNote);
         setNote('2027 Sky Lantern', lanternDeck.pop(), false);
-        showThoughtBubble('MAKE A WISH');
-        playChime(783.99, 0.55, 0.022);
+        showThoughtBubble('MAKE A WISH ✨');
       }
     }
 
@@ -1265,11 +1472,12 @@
     }
 
     function resize() {
+      if (isInputFocused) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvasW = window.innerWidth;
       canvasH = window.innerHeight;
       const isPortraitPhone = canvasH > canvasW && canvasW < 600;
-      groundY = Math.round(canvasH * (isPortraitPhone ? 0.56 : 0.64));
+      groundY = Math.round(canvasH * (isPortraitPhone ? 0.60 : 0.64));
       canvas.width = Math.round(canvasW * dpr);
       canvas.height = Math.round(canvasH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1387,7 +1595,6 @@
           ? (isFront ? '#4D3B52' : '#3C2D44')
           : (isFront ? '#416D7A' : '#395E6D');
 
-      // Left lit slope
       ctx.fillStyle = leftColor;
       ctx.beginPath();
       ctx.moveTo(peakX - halfW, groundY + 8);
@@ -1396,7 +1603,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Right shaded slope
       ctx.fillStyle = rightColor;
       ctx.beginPath();
       ctx.moveTo(peakX, peakY);
@@ -1405,7 +1611,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Crisp 3D snow cap
       const capH = (groundY - peakY) * 0.28;
       const capW = halfW * 0.28;
       ctx.fillStyle = phase === 'night' ? 'rgba(225, 238, 252, 0.72)' : 'rgba(255, 252, 245, 0.86)';
@@ -1432,13 +1637,11 @@
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Ground shadow
       ctx.fillStyle = 'rgba(12, 24, 20, 0.26)';
       ctx.beginPath();
       ctx.ellipse(3, 2, 13, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Trunk
       ctx.fillStyle = '#533B2E';
       ctx.fillRect(-2.5, -10, 5, 12);
 
@@ -1486,13 +1689,11 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Soft contact shadow
       ctx.fillStyle = 'rgba(10, 20, 22, 0.3)';
       ctx.beginPath();
       ctx.ellipse(4, 2, 34, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Chimney + smoke emission
       ctx.fillStyle = '#7C5A52';
       ctx.fillRect(10, -56, 8, 18);
       smokeTimer += dt;
@@ -1501,11 +1702,9 @@
         smokePuffs.push({ x: x + 14, y: y - 58, r: 4, alpha: 0.55 });
       }
 
-      // Front wall (lit)
       ctx.fillStyle = phase === 'night' ? '#8E7866' : '#E7D8C3';
       ctx.fillRect(-24, -32, 34, 32);
 
-      // Side 3D extruded wall (shaded)
       ctx.fillStyle = phase === 'night' ? '#635247' : '#BFA98E';
       ctx.beginPath();
       ctx.moveTo(10, -32);
@@ -1515,7 +1714,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Pitched 3D Roof
       ctx.fillStyle = phase === 'night' ? '#9C514B' : '#C96859';
       ctx.beginPath();
       ctx.moveTo(-29, -30);
@@ -1533,7 +1731,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Snow on roof eave
       if (snowEnabled) {
         ctx.strokeStyle = 'rgba(255, 253, 250, 0.92)';
         ctx.lineWidth = 3.2;
@@ -1545,13 +1742,11 @@
         ctx.stroke();
       }
 
-      // Recessed Door
       ctx.fillStyle = '#573B2D';
       ctx.beginPath();
       ctx.roundRect(-4, -18, 9, 18, [4, 4, 0, 0]);
       ctx.fill();
 
-      // Warm Glowing Window
       const winColor = phase === 'night' ? '#FFE28A' : '#FFF4CC';
       ctx.fillStyle = winColor;
       ctx.fillRect(-19, -22, 10, 10);
@@ -1576,7 +1771,6 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Support A-frame legs
       ctx.strokeStyle = phase === 'night' ? 'rgba(210, 225, 240, 0.55)' : 'rgba(255, 250, 240, 0.78)';
       ctx.lineWidth = 2.4;
       ctx.beginPath();
@@ -1586,7 +1780,6 @@
       ctx.lineTo(r * 0.46, r + 14);
       ctx.stroke();
 
-      // Rotating twin rims + spokes + swinging gondolas
       const rot = t * 0.14;
       ctx.strokeStyle = phase === 'night' ? 'rgba(246, 218, 145, 0.6)' : 'rgba(255, 252, 242, 0.8)';
       ctx.lineWidth = 2;
@@ -1616,7 +1809,6 @@
         ctx.fill();
       }
 
-      // Center hub
       ctx.fillStyle = '#FFE49E';
       ctx.beginPath();
       ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
@@ -1629,21 +1821,15 @@
       drawSkyAndOrb(t, phase);
 
       const mPx = parallax.x * 8;
-      // Back mountain range
       draw3DMountain(canvasW * 0.22 + mPx, groundY - 125, canvasW * 0.22, phase, false);
       draw3DMountain(canvasW * 0.62 + mPx, groundY - 140, canvasW * 0.26, phase, false);
-      // Front mountain range
       draw3DMountain(canvasW * 0.08 + mPx * 1.3, groundY - 92, canvasW * 0.17, phase, true);
       draw3DMountain(canvasW * 0.44 + mPx * 1.3, groundY - 102, canvasW * 0.20, phase, true);
       draw3DMountain(canvasW * 0.88 + mPx * 1.3, groundY - 108, canvasW * 0.21, phase, true);
 
-      // Ferris wheel (right background)
       draw3DFerrisWheel(canvasW * 0.78 + parallax.x * 11, groundY - 56, t, phase);
-
-      // Storybook Cottage (left-mid background, cleanly clear of the wine table)
       draw3DCottage(canvasW * 0.29 + parallax.x * 12, groundY - 2, phase, dt);
 
-      // Update & draw gentle chimney smoke
       for (let i = smokePuffs.length - 1; i >= 0; i--) {
         const p = smokePuffs[i];
         p.y -= 14 * dt;
@@ -1660,14 +1846,12 @@
         ctx.fill();
       }
 
-      // Conical 3D pine trees framing the village
       const pPx = parallax.x * 13;
       draw3DPine(canvasW * 0.06 + pPx, groundY + 2, 0.95, phase);
       draw3DPine(canvasW * 0.36 + pPx, groundY + 1, 0.78, phase);
       draw3DPine(canvasW * 0.67 + pPx, groundY + 2, 0.88, phase);
       draw3DPine(canvasW * 0.93 + pPx, groundY + 3, 1.0, phase);
 
-      // Meadow Ground with 3D depth gradient
       const meadowGrad = ctx.createLinearGradient(0, groundY - 6, 0, canvasH);
       if (phase === 'night') {
         meadowGrad.addColorStop(0, '#274759');
@@ -1691,7 +1875,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Subtle snow dusting along horizon edge when snow is active
       if (snowEnabled) {
         ctx.strokeStyle = 'rgba(245, 250, 255, 0.35)';
         ctx.lineWidth = 3;
@@ -1716,26 +1899,22 @@
       ctx.ellipse(0, 4, 28, 7, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Pedestal & base
       ctx.fillStyle = '#5E3D29';
       ctx.fillRect(-3.5, -22, 7, 24);
       ctx.beginPath();
       ctx.ellipse(0, 2, 13, 3.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Extruded tabletop thickness
       ctx.fillStyle = '#6E4730';
       ctx.beginPath();
       ctx.ellipse(0, -21, 29, 8.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Lit tabletop surface
       ctx.fillStyle = '#A7724E';
       ctx.beginPath();
       ctx.ellipse(0, -24, 29, 8, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Glossy emerald wine bottle
       ctx.fillStyle = '#2A5945';
       ctx.beginPath();
       ctx.roundRect(-15, -42, 8.5, 19, 3);
@@ -1744,7 +1923,6 @@
       ctx.fillStyle = '#F2D28B';
       ctx.fillRect(-14.5, -34, 7.5, 5);
 
-      // Ruby wine glass
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -1756,7 +1934,6 @@
       ctx.arc(4, -33, 4.5, 0, Math.PI);
       ctx.fill();
 
-      // Ceramic matcha cup
       ctx.fillStyle = '#F2EDE2';
       ctx.beginPath();
       ctx.roundRect(12, -31, 8, 7, 2);
@@ -1792,14 +1969,12 @@
       ctx.fill();
       ctx.stroke();
 
-      // Little biscuit bones inside jar
       ctx.fillStyle = '#E5B26B';
       ctx.beginPath();
       ctx.roundRect(-8, -11, 10, 4, 2);
       ctx.roundRect(-1, -16, 10, 4, 2);
       ctx.fill();
 
-      // Wooden lid
       ctx.fillStyle = '#C68F59';
       ctx.beginPath();
       ctx.roundRect(-14.5, -30, 29, 6.5, 3);
@@ -1821,13 +1996,11 @@
       ctx.ellipse(0, 3, 18, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Handle
       ctx.fillStyle = '#2B221E';
       ctx.beginPath();
       ctx.roundRect(-3.5, -14, 7, 15, 2);
       ctx.fill();
 
-      // Beveled jade paddle head
       const padGrad = ctx.createLinearGradient(-13, -40, 13, -14);
       padGrad.addColorStop(0, '#7AC794');
       padGrad.addColorStop(1, '#4B8E67');
@@ -1839,7 +2012,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Perforated pickleball resting beside paddle
       ctx.fillStyle = '#FFE270';
       ctx.beginPath();
       ctx.arc(15, -4, 6.2, 0, Math.PI * 2);
@@ -1862,26 +2034,21 @@
     // =========================================================================
     function drawHuskySilhouettePath(stride, wag, breathe, pawLift = 0) {
       ctx.beginPath();
-      // Plumed curled husky tail
       ctx.moveTo(-22, -26 + breathe);
       ctx.quadraticCurveTo(-40 - wag * 0.25, -34 + breathe, -36 - wag * 0.4, -52 + breathe);
       ctx.quadraticCurveTo(-29 - wag * 0.2, -55 + breathe, -26 - wag * 0.15, -42 + breathe);
       ctx.quadraticCurveTo(-21, -34 + breathe, -16, -32 + breathe);
 
-      // Athletic torso & chest
       ctx.ellipse(-2, -22 + breathe, 24, 15.5, -0.05, 0, Math.PI * 2);
 
-      // Four white-booted husky legs
       ctx.roundRect(-20 - stride * 0.5, -14, 9.5, 16, 4.5);
       ctx.roundRect(-8 + stride * 0.5, -13, 9.5, 15.5, 4.5);
       ctx.roundRect(7 - stride * 0.45 + pawLift * 8, -14 - pawLift * 13, 9.5, 16, 4.5);
       ctx.roundRect(15 + stride * 0.45, -13, 9.5, 15.5, 4.5);
 
-      // Noble wolf-husky head + snout
       ctx.ellipse(15, -42 + breathe, 16.5, 14.5, -0.06, 0, Math.PI * 2);
       ctx.ellipse(29, -39 + breathe, 10, 6.8, 0.06, 0, Math.PI * 2);
 
-      // Tall sharp upright wolf-husky ears
       ctx.moveTo(4, -51 + breathe);
       ctx.lineTo(5, -72 + breathe);
       ctx.lineTo(15, -55 + breathe);
@@ -1898,7 +2065,6 @@
       const w = Math.max(66, ctx.measureText(text).width + padX * 2);
       const h = 26;
 
-      // Trailing thought dots
       ctx.fillStyle = '#FFFDF9';
       ctx.strokeStyle = '#1A2430';
       ctx.lineWidth = 2;
@@ -1912,7 +2078,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Main comic sticker bubble
       ctx.beginPath();
       ctx.roundRect(x - w * 0.5, y - h - 2, w, h, 13);
       ctx.fill();
@@ -1936,17 +2101,26 @@
       ctx.save();
       ctx.translate(husky.x, husky.y);
 
-      // Soft contact shadow on meadow
       const shadowScale = Math.max(0.55, 1 + husky.hopY / 160);
       ctx.fillStyle = 'rgba(10, 20, 22, 0.34)';
       ctx.beginPath();
       ctx.ellipse(0, 4, 30 * shadowScale, 7.5 * shadowScale, 0, 0, Math.PI * 2);
       ctx.fill();
 
+      if (husky.comfortAura > 0) {
+        const auraAlpha = Math.min(0.46, husky.comfortAura * 0.14);
+        const cg = ctx.createRadialGradient(0, -28, 6, 0, -28, 62);
+        cg.addColorStop(0, `rgba(255, 228, 148, ${auraAlpha.toFixed(3)})`);
+        cg.addColorStop(1, 'rgba(255, 228, 148, 0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(0, -28, 62, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       ctx.translate(0, husky.hopY);
       ctx.scale(husky.facing, 1);
 
-      // Realistic drag tilt & lift stretch (looks like you're holding/pulling him)
       if (husky.dragging) {
         const localTilt = husky.dragTilt * husky.facing;
         ctx.translate(0, -28);
@@ -1955,14 +2129,13 @@
         ctx.translate(0, 28);
       }
 
-      // Special trick glowing ring / motion aura
       if (husky.trick) {
         const auraColor = husky.trick === 'backflip'
           ? 'rgba(255, 226, 138, 0.35)'
           : husky.trick === 'zoomies'
             ? 'rgba(124, 228, 255, 0.32)'
             : husky.trick === 'pawWave'
-              ? 'rgba(255, 158, 181, 0.32)'
+              ? 'rgba(255, 226, 138, 0.32)'
               : 'rgba(180, 240, 210, 0.32)';
         ctx.save();
         ctx.fillStyle = auraColor;
@@ -1972,7 +2145,6 @@
         ctx.restore();
       }
 
-      // Special trick rotation / squash transform around husky torso center
       const activeAngle = husky.trickAngle + (rally.active ? rally.airSpin : 0);
       if (activeAngle !== 0 || husky.trickScaleY !== 1) {
         ctx.translate(0, -24);
@@ -1997,7 +2169,6 @@
       ctx.restore();
 
       // --- INNER HANDSOME HUSKY RENDER ---
-      // 1. Plumed Tail (charcoal outer, snow-white tip)
       ctx.fillStyle = '#2B3646';
       ctx.beginPath();
       ctx.moveTo(-21, -25 + breathe);
@@ -2012,14 +2183,12 @@
       ctx.arc(-33 - wag * 0.36, -50 + breathe, 4.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Back legs (shaded snow-white boots)
       ctx.fillStyle = '#DDE6F2';
       ctx.beginPath();
       ctx.roundRect(-8 + stride * 0.5, -13, 8.5, 15, 4);
       ctx.roundRect(15 + stride * 0.45, -13, 8.5, 15, 4);
       ctx.fill();
 
-      // 3. Batman Scalloped Cape (if Batman cosplay active)
       if (husky.cosplay === 'batman') {
         ctx.fillStyle = '#151B26';
         ctx.beginPath();
@@ -2033,7 +2202,6 @@
         ctx.fill();
       }
 
-      // 4. Athletic Torso (silver-charcoal top, crisp snow-white belly & chest ruff)
       const bodyGrad = ctx.createLinearGradient(0, -38, 0, -6);
       bodyGrad.addColorStop(0, '#364458');
       bodyGrad.addColorStop(1, '#232D3B');
@@ -2042,20 +2210,17 @@
       ctx.ellipse(-2, -22 + breathe, 23, 14.5, -0.05, 0, Math.PI * 2);
       ctx.fill();
 
-      // Snow-white chest crest & belly
       ctx.fillStyle = '#F6FAFF';
       ctx.beginPath();
       ctx.ellipse(5, -18 + breathe, 16, 10, -0.15, 0, Math.PI * 2);
       ctx.fill();
 
-      // 5. Front legs (crisp snow-white boots, with paw-wave lift)
       ctx.fillStyle = '#F7FAFF';
       ctx.beginPath();
       ctx.roundRect(-20 - stride * 0.5, -14, 8.8, 15.5, 4.2);
       ctx.roundRect(7 - stride * 0.45 + pawLift * 8, -14 - pawLift * 13, 8.8, 15.5, 4.2);
       ctx.fill();
 
-      // Mini Jade Pickleball Paddle in Matcha's paw during Rally or Pickleball cosplay
       if (rally.active || husky.cosplay === 'pickleball') {
         ctx.save();
         ctx.translate(21, -16 + breathe);
@@ -2077,7 +2242,6 @@
         ctx.restore();
       }
 
-      // 6. Collar / Bandana / Scarf / Bat-Emblem
       if (husky.cosplay === 'batman') {
         ctx.fillStyle = '#FFD447';
         ctx.beginPath();
@@ -2100,7 +2264,6 @@
         ctx.fillRect(6, -31 + breathe, 3, 7.5);
         ctx.fillRect(15, -31 + breathe, 3, 7.5);
       } else {
-        // Handsome crimson tactical bandana
         ctx.fillStyle = '#C73E4C';
         ctx.beginPath();
         ctx.moveTo(4, -30 + breathe);
@@ -2110,7 +2273,6 @@
         ctx.fill();
       }
 
-      // 7. Ears
       ctx.fillStyle = husky.cosplay === 'batman' ? '#151B26' : '#2A3546';
       ctx.beginPath();
       ctx.moveTo(5, -51 + breathe);
@@ -2136,13 +2298,11 @@
         ctx.fill();
       }
 
-      // 8. Head & Facial Mask
       ctx.fillStyle = husky.cosplay === 'batman' ? '#161D29' : '#2C384A';
       ctx.beginPath();
       ctx.ellipse(15, -42 + breathe, 16, 14, -0.06, 0, Math.PI * 2);
       ctx.fill();
 
-      // White husky cheek & sculpted muzzle
       ctx.fillStyle = '#F7FAFF';
       ctx.beginPath();
       ctx.ellipse(22, -38 + breathe, 12.5, 8.8, 0.04, 0, Math.PI * 2);
@@ -2151,7 +2311,6 @@
       ctx.ellipse(29, -39 + breathe, 9.5, 6.2, 0.05, 0, Math.PI * 2);
       ctx.fill();
 
-      // Forehead white blaze (unless wearing Batman cowl)
       if (husky.cosplay !== 'batman') {
         ctx.fillStyle = '#F7FAFF';
         ctx.beginPath();
@@ -2162,7 +2321,6 @@
         ctx.fill();
       }
 
-      // Glossy wet button nose
       ctx.fillStyle = '#141B24';
       ctx.beginPath();
       ctx.ellipse(36.5, -40.5 + breathe, 3.2, 2.4, 0, 0, Math.PI * 2);
@@ -2172,7 +2330,6 @@
       ctx.arc(35.8, -41.4 + breathe, 0.9, 0, Math.PI * 2);
       ctx.fill();
 
-      // Confident smirk
       ctx.strokeStyle = '#253140';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
@@ -2180,7 +2337,6 @@
       ctx.quadraticCurveTo(30, -34.2 + breathe, 25, -36.2 + breathe);
       ctx.stroke();
 
-      // 9. Eyes & Cosplay Headgear
       if (husky.cosplay === 'batman') {
         ctx.fillStyle = '#E8F7FF';
         ctx.beginPath();
@@ -2207,14 +2363,12 @@
         ctx.arc(20.4, -45.1 + breathe, 0.85, 0, Math.PI * 2);
         ctx.fill();
 
-        // Confident eyebrow bean
         ctx.fillStyle = '#F7FAFF';
         ctx.beginPath();
         ctx.ellipse(19.5, -49 + breathe, 3.2, 1.3, -0.22, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Aviator Shades
       if (husky.cosplay === 'aviator') {
         ctx.fillStyle = 'rgba(18, 28, 40, 0.92)';
         ctx.strokeStyle = '#F2C96B';
@@ -2230,7 +2384,6 @@
         ctx.stroke();
       }
 
-      // Pickleball Sport Visor
       if (husky.cosplay === 'pickleball') {
         ctx.fillStyle = '#53B882';
         ctx.beginPath();
@@ -2245,7 +2398,6 @@
         ctx.fill();
       }
 
-      // Wizard Hat
       if (husky.cosplay === 'wizard') {
         ctx.fillStyle = '#33467D';
         ctx.beginPath();
@@ -2265,7 +2417,6 @@
 
       ctx.restore();
 
-      // Comic thought bubble (always upright, outside facing scale)
       if (husky.bubbleTimer > 0 && husky.bubbleText) {
         drawThoughtBubble(husky.x + husky.facing * 20, husky.y + husky.hopY - 82, husky.bubbleText);
       }
@@ -2297,36 +2448,74 @@
     function drawLanterns(t, dt) {
       for (let i = lanterns.length - 1; i >= 0; i--) {
         const l = lanterns[i];
-        l.y -= l.vy * dt;
-        l.x += Math.sin(t * 1.4 + l.sway) * 14 * dt;
-        if (l.y < -40) {
+        const upperSlowdown = l.y < canvasH * 0.30 ? 0.45 : (l.y < canvasH * 0.48 ? 0.72 : 1);
+        l.y -= l.vy * upperSlowdown * dt;
+        l.x += (Math.sin(t * 1.05 + l.sway) * 13 + (l.driftX || 0) * 0.45) * dt;
+        if (l.x < 18) l.driftX = Math.abs(l.driftX || 10);
+        if (l.x > canvasW - 18) l.driftX = -Math.abs(l.driftX || 10);
+        if (l.y < -65) {
           lanterns.splice(i, 1);
           continue;
         }
+        const flicker = 0.88 + 0.12 * Math.sin(t * 7.5 + (l.flicker || 0));
         ctx.save();
         ctx.translate(l.x, l.y);
         ctx.scale(l.scale, l.scale);
 
-        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 24);
-        glow.addColorStop(0, 'rgba(255, 224, 130, 0.72)');
-        glow.addColorStop(1, 'rgba(255, 176, 84, 0)');
+        const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 44 * flicker);
+        glow.addColorStop(0, 'rgba(255, 236, 165, 0.85)');
+        glow.addColorStop(0.42, 'rgba(255, 178, 92, 0.36)');
+        glow.addColorStop(1, 'rgba(255, 150, 70, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(0, 0, 24, 0, Math.PI * 2);
+        ctx.arc(0, 0, 44 * flicker, 0, Math.PI * 2);
         ctx.fill();
 
-        const bodyGrad = ctx.createLinearGradient(0, -12, 0, 10);
-        bodyGrad.addColorStop(0, '#FF9E5E');
-        bodyGrad.addColorStop(1, '#FFE8A3');
+        const bodyGrad = ctx.createLinearGradient(0, -15, 0, 12);
+        if ((l.hueShift || 0) > 0.65) {
+          bodyGrad.addColorStop(0, '#FF8A65');
+          bodyGrad.addColorStop(0.55, '#FFC77D');
+          bodyGrad.addColorStop(1, '#FFF3C4');
+        } else {
+          bodyGrad.addColorStop(0, '#FF9E58');
+          bodyGrad.addColorStop(0.55, '#FFD584');
+          bodyGrad.addColorStop(1, '#FFF6CF');
+        }
         ctx.fillStyle = bodyGrad;
         ctx.beginPath();
-        ctx.roundRect(-8, -12, 16, 20, [7, 7, 3, 3]);
+        ctx.moveTo(-7, 11);
+        ctx.quadraticCurveTo(-11.5, -2, -8.5, -13);
+        ctx.quadraticCurveTo(0, -16.5, 8.5, -13);
+        ctx.quadraticCurveTo(11.5, -2, 7, 11);
+        ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#FFF9E0';
+        ctx.strokeStyle = 'rgba(196, 98, 38, 0.28)';
+        ctx.lineWidth = 0.8;
         ctx.beginPath();
-        ctx.arc(0, 6, 2.5, 0, Math.PI * 2);
+        ctx.moveTo(-3.5, -14.5);
+        ctx.quadraticCurveTo(-5, -1, -3, 11);
+        ctx.moveTo(3.5, -14.5);
+        ctx.quadraticCurveTo(5, -1, 3, 11);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#C96F32';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.ellipse(0, 11, 6.8, 2.1, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 9.5, 2.6 * flicker, 0, Math.PI * 2);
         ctx.fill();
+
+        const emberY = 16 + ((t * 14 + l.sway * 5) % 12);
+        ctx.fillStyle = `rgba(255, 224, 140, ${(0.75 - emberY / 36).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(Math.sin(t * 4 + l.sway) * 2.5, emberY, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.restore();
       }
     }
@@ -2362,15 +2551,7 @@
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.life);
         ctx.translate(p.x, p.y);
-        if (p.type === 'heart') {
-          const s = p.size * 0.65;
-          ctx.fillStyle = '#FF9EB5';
-          ctx.beginPath();
-          ctx.moveTo(0, s * 0.8);
-          ctx.bezierCurveTo(-s * 1.4, -s * 0.2, -s * 0.8, -s * 1.3, 0, -s * 0.4);
-          ctx.bezierCurveTo(s * 0.8, -s * 1.3, s * 1.4, -s * 0.2, 0, s * 0.8);
-          ctx.fill();
-        } else if (p.type === 'star') {
+        if (p.type === 'star') {
           const r = p.size * 0.7;
           ctx.fillStyle = '#FFE28A';
           ctx.beginPath();
@@ -2397,7 +2578,6 @@
     function drawRallyExtras(t) {
       if (!rally.active) return;
 
-      // 1. Floating Sky Bonus Targets (Stars & Golden Biscuits)
       rally.bonuses.forEach((b) => {
         const bobY = b.y + Math.sin(t * 2.6 + b.phase) * 6;
         ctx.save();
@@ -2434,7 +2614,6 @@
         }
       });
 
-      // 2. Golden Comet Trail behind the pickleball
       for (let i = 0; i < rally.trail.length; i++) {
         const pt = rally.trail[i];
         const frac = (i + 1) / rally.trail.length;
@@ -2446,7 +2625,6 @@
         ctx.fill();
       }
 
-      // 3. Ball ground shadow + Perforated Pickleball
       const lift = Math.max(0, groundY + 10 - rally.ballY);
       const sScale = Math.max(0.28, 1 - lift / 280);
       ctx.fillStyle = 'rgba(10, 20, 22, 0.24)';
@@ -2478,7 +2656,6 @@
         ctx.fill();
       });
 
-      // 4. Player Paddle Swing FX
       if (rally.swingFX && rally.swingFX.life > 0) {
         const fx = rally.swingFX;
         ctx.save();
@@ -2499,7 +2676,6 @@
         ctx.restore();
       }
 
-      // 5. Floating Bonus Score Popups
       rally.popups.forEach((p) => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
@@ -2525,11 +2701,9 @@
       const t = now * 0.001;
       const phase = getActivePhase();
 
-      // Smooth 3D parallax easing
       parallax.x += (parallax.targetX - parallax.x) * Math.min(1, dt * 4);
       parallax.y += (parallax.targetY - parallax.y) * Math.min(1, dt * 4);
 
-      // Update active special trick animation (paused while dragging)
       if (husky.trick && !husky.dragging) {
         husky.trickTimer += dt;
         const p = Math.min(1, husky.trickTimer / husky.trickDuration);
@@ -2566,7 +2740,6 @@
         }
       }
 
-      // Update Husky movement, hop physics, & thought bubble
       if (rally.active) {
         const leadX = rally.turn === 'husky' ? rally.ballX + rally.vx * 0.16 : rally.ballX;
         husky.targetX = Math.max(58, Math.min(canvasW - 58, leadX));
@@ -2606,15 +2779,14 @@
 
       if (husky.wagBoost > 0) husky.wagBoost = Math.max(0, husky.wagBoost - dt * 1.1);
       if (husky.bubbleTimer > 0) husky.bubbleTimer = Math.max(0, husky.bubbleTimer - dt);
+      if (husky.comfortAura > 0) husky.comfortAura = Math.max(0, husky.comfortAura - dt);
 
-      // Update Treat Bone arc & mid-air Husky catch
       if (treat.active) {
         treat.vy += 620 * dt;
         treat.x += treat.vx * dt;
         treat.y += treat.vy * dt;
         treat.rot += 5.5 * dt;
 
-        // Husky leaps up when the golden biscuit descends nearby
         if (treat.vy > 0 && Math.abs(treat.x - husky.x) < 46 && treat.y > groundY - 105 && husky.hopY === 0 && !husky.trick && !husky.dragging) {
           husky.hopVy = -285;
         }
@@ -2622,7 +2794,7 @@
         if (Math.hypot(treat.x - husky.x, treat.y - (husky.y + husky.hopY - 40)) < 36 || treat.y >= groundY + 12) {
           treat.active = false;
           husky.wagBoost = 2.4;
-          spawnTrickParticles(treat.x, treat.y, 'heart', 5);
+          spawnTrickParticles(treat.x, treat.y, 'star', 6);
           showThoughtBubble('CRUNCH~!');
           playHuskyVoice('talk');
           if (treatDeck.length === 0) treatDeck = shuffleDeck(TREAT_NOTES, currentNote);
@@ -2630,7 +2802,6 @@
         }
       }
 
-      // Update Exciting Pickleball Rally (High-Jump Aerial Smashes + Floating Bonuses)
       if (rally.active) {
         rally.vy += 540 * dt;
         rally.ballX += rally.vx * dt;
@@ -2661,14 +2832,12 @@
           if (rally.popups[i].life <= 0) rally.popups.splice(i, 1);
         }
 
-        // Spawn floating bonus stars & treats
         rally.bonusTimer -= dt;
         if (rally.bonusTimer <= 0) {
           rally.bonusTimer = 3.2 + Math.random() * 1.6;
           spawnRallyBonus();
         }
 
-        // Check ball hitting floating bonus targets
         for (let i = rally.bonuses.length - 1; i >= 0; i--) {
           const b = rally.bonuses[i];
           const bobY = b.y + Math.sin(t * 2.6 + b.phase) * 6;
@@ -2676,7 +2845,7 @@
             rally.score += b.pts;
             rally.best = Math.max(rally.best, rally.score);
             updateRallyHud();
-            spawnTrickParticles(b.x, bobY, b.type === 'treat' ? 'heart' : 'star', 8);
+            spawnTrickParticles(b.x, bobY, 'star', 8);
             rally.popups.push({
               x: b.x,
               y: bobY - 8,
@@ -2688,7 +2857,6 @@
           }
         }
 
-        // Keep ball inside court walls & soft sky ceiling
         if (rally.ballX < 28) {
           rally.ballX = 28;
           rally.vx = Math.abs(rally.vx);
@@ -2701,7 +2869,6 @@
           rally.vy = Math.abs(rally.vy) * 0.55;
         }
 
-        // Matcha High-Jump Launch: leap straight up into the sky if the incoming ball is high!
         if (rally.turn === 'husky' && husky.hopY === 0 && rally.vy > -130 && rally.ballY < groundY - 88) {
           const tJump = 0.3;
           const predX = rally.ballX + rally.vx * tJump;
@@ -2718,7 +2885,6 @@
           }
         }
 
-        // Matcha Mid-Air Smash or Ground Return
         const hitCenterX = husky.x + husky.facing * 14;
         const hitCenterY = husky.y + husky.hopY - 34;
         const canHuskyHit = rally.turn === 'husky' || (rally.vy > 0 && rally.ballY >= groundY - 54);
@@ -2750,7 +2916,6 @@
           husky.wagBoost = 1.9;
           playPaddleTok();
         } else if (rally.ballY > groundY + 12) {
-          // Stress-free auto re-serve (keeps Best score intact!)
           rally.score = 0;
           updateRallyHud();
           rally.isSmash = false;
@@ -2762,7 +2927,6 @@
         }
       }
 
-      // Render Scene Layers
       drawWorld(t, dt, phase);
       drawLanterns(t, dt);
       draw3DProps();
@@ -2774,7 +2938,6 @@
       }
 
       drawRallyExtras(t);
-
       drawSnow(t, dt);
 
       requestAnimationFrame(animate);
@@ -2873,25 +3036,28 @@
     });
 
     window.addEventListener('pointermove', (e) => {
-      parallax.targetX = ((e.clientX / Math.max(1, canvasW)) - 0.5) * 2;
-      parallax.targetY = ((e.clientY / Math.max(1, canvasH)) - 0.5) * 2;
-
-      if (!husky.dragging) {
-        if (e.pointerType === 'mouse' && !rally.active && !treat.active && husky.trick !== 'zoomies') {
-          husky.targetX = Math.max(58, Math.min(canvasW - 58, e.clientX));
-        }
-        return;
-      }
       const x = e.clientX;
       const y = e.clientY;
-      husky.dragPointerVx = (x - husky.lastPointerX) * 60;
+      parallax.targetX = ((x / Math.max(1, canvasW)) - 0.5) * 2;
+      parallax.targetY = ((y / Math.max(1, canvasH)) - 0.5) * 2;
+
+      if (husky.dragging) {
+        husky.dragPointerVx = (x - husky.lastPointerX) * 60;
+        husky.lastPointerX = x;
+        const newX = Math.max(46, Math.min(canvasW - 46, x - husky.dragOffsetX));
+        const newTotalY = Math.max(84, Math.min(groundY + 18, y - husky.dragOffsetY));
+        if (Math.abs(newX - husky.x) > 1.2) {
+          husky.facing = newX > husky.x ? 1 : -1;
+        }
+        husky.x = newX;
+        husky.targetX = newX;
+        husky.hopY = Math.min(4, newTotalY - husky.y);
+        return;
+      }
+
       husky.lastPointerX = x;
-      husky.x = Math.max(46, Math.min(canvasW - 46, x - husky.dragOffsetX));
-      husky.targetX = husky.x;
-      const nextGroundY = Math.max(110, Math.min(groundY + 12, y - husky.dragOffsetY));
-      husky.hopY = nextGroundY - husky.y;
-      if (Math.abs(husky.dragPointerVx) > 25) {
-        husky.facing = husky.dragPointerVx > 0 ? 1 : -1;
+      if (e.pointerType === 'mouse' && !rally.active && !treat.active && husky.trick !== 'zoomies') {
+        husky.targetX = Math.max(58, Math.min(canvasW - 58, x));
       }
     });
 
@@ -2916,7 +3082,6 @@
 
       if (rally.active) {
         rally.swingFX = { x, y, rot: -0.68, life: 0.28 };
-        // Tapping higher in the sky sends a high lob so Matcha leaps up for an aerial smash!
         const isHighLob = y < groundY - 100;
         const targetPeakY = Math.max(72, groundY - (isHighLob ? 235 : 170));
         if (rally.ballY > targetPeakY + 25) {
@@ -2938,10 +3103,10 @@
         return;
       }
 
-      // 1. Tap Moon / Sun -> release 2027 Sky Lantern
+      // 1. Tap Moon / Sun -> release 2027 Sky Lantern one by one
       const orb = getSkyOrbPos(getActivePhase());
       if (Math.hypot(x - orb.x, y - orb.y) <= orb.r + 24) {
-        launchLantern(orb.x, orb.y + 18);
+        launchLantern(orb.x, orb.y + 18, false, true);
         return;
       }
 
@@ -2984,18 +3149,18 @@
         husky.lastPointerX = x;
         husky.dragPointerVx = 0;
         husky.wagBoost = 2.2;
-        const lines = ['AWOOO~', 'WOO-WOO!', 'GOOD VIBES', 'RIGHT HERE'];
+        const lines = ['AWOOO~', 'WOO-WOO!', 'GOOD VIBES', 'CHEERS!'];
         showThoughtBubble(lines[Math.floor(Math.random() * lines.length)]);
         playHuskyVoice('auto');
         return;
       }
 
-      // 6. Tap elsewhere -> Matcha trots over (or releases a sky lantern if tapping sky)
+      // 6. Tap elsewhere -> Matcha trots over (or releases a sky lantern one by one if tapping sky)
       if (husky.trick !== 'zoomies') {
         husky.targetX = Math.max(58, Math.min(canvasW - 58, x));
       }
-      if (y < groundY - 60) {
-        launchLantern(x, y);
+      if (y < groundY - 36) {
+        launchLantern(x, y, false, false);
       }
     });
 
@@ -3060,28 +3225,49 @@
       playChime(523.25, 0.35, 0.018);
     });
 
+    cardToggleBtn.addEventListener('click', () => {
+      const min = bottomCard.classList.toggle('minimized');
+      cardToggleBtn.textContent = min ? 'Note ▴' : 'Hide ▾';
+    });
+
+    whisperInput.addEventListener('focus', () => {
+      isInputFocused = true;
+    });
+
+    whisperInput.addEventListener('blur', () => {
+      isInputFocused = false;
+      setTimeout(resize, 180);
+    });
+
     exitRallyBtn.addEventListener('click', endRally);
 
-    whisperForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function handleWhisperSubmit(e) {
+      if (e) e.preventDefault();
       unlockAutoMusic();
+      hideTapHint();
       const text = whisperInput.value.trim();
-      if (!text) return;
+      if (!text) {
+        whisperInput.focus();
+        return;
+      }
       whisperInput.value = '';
-      const lower = text.toLowerCase();
-      const heavy = /(tired|exhausted|sad|cry|lonely|anxious|scared|heavy|hurt|give up|stressed|overwhelmed)/.test(lower);
-      launchLantern(husky.x, husky.y - 75, true);
-      husky.wagBoost = 2.0;
-      showThoughtBubble('I HEAR YOU');
-      playHuskyVoice('howl');
-      setNote(
-        'Matcha Listened',
-        heavy
-          ? 'Matcha heard every word and leaned right against your side. Take one slow breath—you never have to rush through a heavy day.'
-          : 'Matcha tucked your whisper into a warm sky lantern and sent it drifting gently into 2027.',
-        heavy
-      );
-    });
+      whisperInput.blur();
+
+      const reply = getWhisperResponse(text);
+
+      husky.targetX = canvasW * 0.5;
+      husky.comfortAura = 4.5;
+      husky.wagBoost = 2.4;
+      if (!husky.trick) husky.hopVy = reply.happy ? -235 : -155;
+      spawnTrickParticles(husky.x, husky.y - 44, 'star', 6);
+      launchLantern(husky.x, husky.y - 72, true, false);
+
+      showThoughtBubble(reply.happy ? 'WOOF~! ✨' : 'GOT YOU! ✨');
+      playHuskyVoice(reply.heavy ? 'howl' : 'talk');
+      setNote('Matcha Replied', reply.text, reply.heavy);
+    }
+
+    whisperForm.addEventListener('submit', handleWhisperSubmit);
 
     window.addEventListener('resize', resize);
 
